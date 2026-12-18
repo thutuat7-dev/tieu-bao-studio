@@ -73,9 +73,10 @@ function renderLaunchpad() {
 
   $('lessonMain').innerHTML = `
     <div class="launchpad-wrap anim-stage">
-      <!-- Bumpy Comic Hero Launchpad -->
+      <!-- Full-Bleed Illustrated Japanese Storybook Teahouse Hero -->
       <section class="launchpad-hero">
-        ${heroCloudsSvg()}
+        ${storyArt('hero', 'Tiểu Bao và Tiểu Trà thưởng trà ăn bánh bao bên cửa sổ đèn lồng hoa đào', 'hero-art-bg')}
+        <div class="hero-veil" aria-hidden="true"></div>
         <div class="hero-left">
           <div class="row" style="gap:8px">
             <div class="day-switcher">
@@ -88,25 +89,21 @@ function renderLaunchpad() {
           </div>
 
           <h1 id="title" class="launchpad-title">${esc(title(n))}</h1>
+          <p class="launchpad-greeting">${esc(greeting)}</p>
 
           <div class="launchpad-preview-chips">${previewChips}</div>
 
           <div class="launchpad-cta-row">
-            ${btn(ic('play', 20) + ` Bắt đầu học mượt (${estSteps} bước)`, "startGuidedLesson('full')", 'btn-coral btn-lg')}
+            ${btn(ic('play', 18) + ` Bắt đầu học mượt (${estSteps} bước)`, "startGuidedLesson('full')", 'btn-coral btn-lg')}
             ${btn(ic('game', 18) + ' Chơi mini-game ngay', "startGuidedLesson('game')", 'btn-soft')}
           </div>
         </div>
-
-        <div class="hero-right">
-          <div class="comic-bubble">${esc(greeting)}</div>
-          ${baoDuo(isDone ? 'happy' : 'wave', 238)}
-        </div>
       </section>
 
-      <!-- 4 Colorful Quick-Jump Shortcuts (No clutter, 1 click straight into interactive stage!) -->
+      <!-- 4 Illustrated Quick-Jump Cards (Lush hand-drawn thumbnails!) -->
       <section class="quick-dock" aria-label="Chọn nhanh kỹ năng">
         <button type="button" class="quick-tile" onclick="startGuidedLesson('full')">
-          <span class="qt-icon" style="background:var(--coral-soft)">${ic('book', 22)}</span>
+          ${storyArt('kitchen', 'Bếp hấp bánh bao học từ mới', 'qt-thumb')}
           <span>
             <span class="qt-title">Học từ & Ghép cặp</span>
             <span class="qt-sub">${wordCount ? wordCount + ' từ + Hấp Bánh Bao' : 'Nghe âm & Pinyin'}</span>
@@ -114,7 +111,7 @@ function renderLaunchpad() {
         </button>
 
         <button type="button" class="quick-tile" onclick="startGuidedLesson('write')">
-          <span class="qt-icon" style="background:var(--butter-soft)">${ic('brush', 22)}</span>
+          ${storyArt('brush', 'Xưởng thư pháp tô nét Ô Mễ Tự', 'qt-thumb')}
           <span>
             <span class="qt-title">Vẽ nét Ô Mễ Tự</span>
             <span class="qt-sub">${writeCount ? writeCount + ' chữ tô nét trực tiếp' : 'Tập viết chữ Hán'}</span>
@@ -122,7 +119,7 @@ function renderLaunchpad() {
         </button>
 
         <button type="button" class="quick-tile" onclick="${d ? "startGuidedLesson('chat')" : "pop('review')"}">
-          <span class="qt-icon" style="background:var(--sky-soft)">${ic('chat', 22)}</span>
+          ${storyArt('tones', 'Tàu lượn thanh điệu và hội thoại', 'qt-thumb')}
           <span>
             <span class="qt-title">${d ? 'Chat với Tiểu Bao' : 'Sân chơi thông minh'}</span>
             <span class="qt-sub">${d ? 'Ghép câu & mẹo ngữ pháp' : '4 trò chơi luyện phản xạ'}</span>
@@ -130,7 +127,7 @@ function renderLaunchpad() {
         </button>
 
         <button type="button" class="quick-tile" onclick="${d ? `atlasStart(${boKey(d.words[0][0][0]) || 85}, ${JSON.stringify(d.words[0][0])})` : "atlasStart(85)"}">
-          <span class="qt-icon" style="background:var(--mint-soft)">${ic('lego', 22)}</span>
+          ${storyArt('lego', 'Xếp khối gỗ Hanzi Lego', 'qt-thumb')}
           <span>
             <span class="qt-title">Mổ xẻ Hanzi Lego</span>
             <span class="qt-sub">Soi bộ thủ & họ chữ</span>
@@ -238,19 +235,21 @@ function renderJourneyPage() {
     'Chạm bất kỳ ngày nào để mở bài học mượt · Từ 0 đến 1.000 từ & 214 bộ thủ',
     `
       <div class="journey-top-card">
-        <div class="stack" style="gap:10px">
+        ${storyArt('map', 'Bản đồ làng đèn lồng 90 ngày chinh phục HSK 3.0', 'journey-map-bg')}
+        <div class="journey-map-veil" aria-hidden="true"></div>
+        <div class="journey-map-content">
           <div class="row">
             <span class="sticker-pill is-mint">${doneDays} / 90 ngày đã xong</span>
             <span class="sticker-pill is-butter">${ic('bao', 15)} ${st.xp || 0} XP</span>
             <span class="sticker-pill is-coral">${u.bad.length} từ cần ôn</span>
           </div>
-          <div class="chunky-progress" style="height:22px">
+          <div class="chunky-progress" style="height:18px">
             <div class="chunky-progress-fill" style="width:${Math.max(4, Math.round((doneDays / 90) * 100))}%"></div>
           </div>
-        </div>
-        <div class="stack" style="gap:8px;align-items:flex-end">
-          ${btn(ic('play', 16) + ' Học tiếp Ngày ' + String(nextDay).padStart(2, '0'), `go(${nextDay});startGuidedLesson('full')`, 'btn-coral')}
-          <input type="search" style="width:100%;max-width:260px" placeholder="Tìm nhanh ngày hoặc chủ đề…" value="${esc(journeyQuery)}" oninput="journeyQuery=this.value.trim();filterJourneyDays()">
+          <div class="row" style="gap:10px">
+            ${btn(ic('play', 16) + ' Học tiếp Ngày ' + String(nextDay).padStart(2, '0'), `go(${nextDay});startGuidedLesson('full')`, 'btn-coral')}
+            <input type="search" style="flex:1;min-width:200px" placeholder="Tìm nhanh ngày hoặc chủ đề…" value="${esc(journeyQuery)}" oninput="journeyQuery=this.value.trim();filterJourneyDays()">
+          </div>
         </div>
       </div>
       <div id="journeyChapters"></div>
@@ -446,7 +445,7 @@ function sheetHTML() {
       '</table>' +
       `<h2>Hội thoại & Ngữ pháp</h2><p><b>${esc(d.pair[0])}</b> (${esc(d.pair[1])}) — ${esc(d.pair[2])}</p><p><b>Trả lời:</b> ${esc(d.pair[3])} (${esc(d.pair[4])})</p><p><b>Ngữ pháp:</b> ${esc(d.g)}</p>`
     : `<p>${esc(title(n))}</p>`;
-  return `<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>Tiểu Bao · Ngày ${n}</title><style>body{font:16px/1.6 system-ui;color:#231F20;max-width:820px;margin:auto;padding:24px;background:#FFF6E3}h1,h2{color:#EF5B4C}table{border-collapse:collapse;width:100%;background:#FFFDF8}td,th{border:2px solid #231F20;padding:8px;text-align:left}</style><body><h1>Tiểu Bao · Ngày ${n} · ${esc(title(n))}</h1>${wordsHtml}</body></html>`;
+  return `<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>Tiểu Bao · Ngày ${n}</title><style>body{font:16px/1.6 system-ui;color:#3B2C24;max-width:820px;margin:auto;padding:24px;background:#FDF6EC}h1,h2{color:#EE5D52}table{border-collapse:collapse;width:100%;background:#FFFFFF;border-radius:12px;overflow:hidden}td,th{border:1px solid #EFE2CE;padding:10px;text-align:left}</style><body><h1>Tiểu Bao · Ngày ${n} · ${esc(title(n))}</h1>${wordsHtml}</body></html>`;
 }
 
 function saveLesson() {

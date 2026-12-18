@@ -1,6 +1,6 @@
 /* ==========================================================================
-   ATLAS-PAGES.CSS — Smart Playground Arcade, 90-Day Colorful Landmark Map,
-   214 Radicals & Hanzi DNA Mind-Map Bubbles, Library, Slide Viewer & Profile
+   ATLAS-PAGES.CSS (v3.0) — Illustrated Smart Playground Arcade,
+   Full-Bleed 90-Day Lantern Village Map, 214 Radicals & Hanzi DNA Mind-Map
    ========================================================================== */
 
 .page-shell {
@@ -18,97 +18,164 @@
   gap: 16px;
   flex-wrap: wrap;
   background: var(--surface);
-  border: var(--border);
-  border-radius: var(--r-xl);
+  border: 1.5px solid var(--line);
+  border-radius: 24px;
   padding: 18px 24px;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
   margin-bottom: 22px;
 }
 .page-banner h1 {
-  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
 }
 
 /* ==========================================================================
-   1. SMART PLAYGROUND ARCADE ("Sân chơi thông minh")
+   1. ILLUSTRATED SMART PLAYGROUND ARCADE ("Sân chơi thông minh")
    ========================================================================== */
 .arcade-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
+  gap: 18px;
   margin-bottom: 24px;
 }
 .arcade-card {
   background: var(--surface);
-  border: var(--border);
-  border-radius: var(--r-lg);
-  padding: 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 26px;
   box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 180ms var(--ease-bounce), box-shadow 180ms var(--ease-smooth);
+}
+.arcade-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+.arcade-cover {
+  position: relative;
+  width: 100%;
+  height: 164px;
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+.arcade-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 320ms var(--ease-smooth);
+}
+.arcade-card:hover .arcade-cover img {
+  transform: scale(1.04);
+}
+.arcade-cover-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255, 253, 248, 0.92) !important;
+  color: var(--ink) !important;
+  border-color: rgba(255, 255, 255, 0.8) !important;
+  box-shadow: 0 4px 12px rgba(59, 44, 36, 0.14);
+}
+[data-theme="moonlit"] .arcade-cover-pill {
+  background: rgba(36, 31, 52, 0.88) !important;
+  color: #FFFDF8 !important;
+}
+.arcade-body {
+  padding: 18px 20px 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
-  transition: transform 140ms var(--ease-bounce), box-shadow 140ms var(--ease-bounce);
+  flex: 1;
 }
-.arcade-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-}
-.arcade-card.card-coral  { background: var(--coral-soft); }
-.arcade-card.card-butter { background: var(--butter-soft); }
-.arcade-card.card-mint   { background: var(--mint-soft); }
-.arcade-card.card-sky    { background: var(--sky-soft); }
-.arcade-card.card-plum   { background: var(--plum-soft); }
-
-.arcade-icon-badge {
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  border: var(--border-thin);
-  background: var(--surface);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 3px 0 var(--ink);
-}
+.arcade-card.card-coral  .arcade-body { background: linear-gradient(180deg, var(--surface) 0%, var(--coral-soft) 100%); }
+.arcade-card.card-mint   .arcade-body { background: linear-gradient(180deg, var(--surface) 0%, var(--mint-soft) 100%); }
+.arcade-card.card-sky    .arcade-body { background: linear-gradient(180deg, var(--surface) 0%, var(--sky-soft) 100%); }
+.arcade-card.card-plum   .arcade-body { background: linear-gradient(180deg, var(--surface) 0%, var(--plum-soft) 100%); }
 
 .arcade-live-stage {
-  max-width: 820px;
+  max-width: 840px;
   margin: 0 auto;
 }
 
-/* Timer Pill for 60s Arcade */
 .timer-pill {
   background: var(--coral);
   color: #FFFDF8;
-  border: var(--border-thin);
   border-radius: var(--r-pill);
-  padding: 5px 14px;
+  padding: 5px 15px;
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 12px -4px rgba(238, 93, 82, 0.45);
 }
 
 /* ==========================================================================
-   2. 90-DAY COLORFUL JOURNEY MAP ("Bản đồ 90 ngày")
+   2. ILLUSTRATED 90-DAY LANTERN VILLAGE MAP ("Bản đồ 90 ngày")
    ========================================================================== */
 .journey-top-card {
-  display: grid;
-  grid-template-columns: 1.3fr 0.8fr;
-  gap: 20px;
+  position: relative;
+  min-height: 224px;
+  display: flex;
   align-items: center;
-  background: var(--mint-soft);
-  border: var(--border);
+  border: 1.5px solid var(--line);
   border-radius: var(--r-xl);
-  padding: 22px 26px;
-  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
   margin-bottom: 24px;
+  background: var(--surface-warm);
+}
+.journey-map-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  z-index: 0;
+}
+.journey-map-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 250, 241, 0.96) 0%,
+    rgba(255, 250, 241, 0.90) 46%,
+    rgba(255, 250, 241, 0.25) 68%,
+    rgba(255, 250, 241, 0) 86%
+  );
+}
+[data-theme="moonlit"] .journey-map-veil {
+  background: linear-gradient(
+    90deg,
+    rgba(35, 30, 50, 0.95) 0%,
+    rgba(35, 30, 50, 0.88) 48%,
+    rgba(35, 30, 50, 0.28) 72%,
+    rgba(35, 30, 50, 0.05) 90%
+  );
+}
+.journey-map-content {
+  position: relative;
+  z-index: 2;
+  padding: 24px 28px;
+  max-width: 580px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.journey-map-content .chunky-progress {
+  flex: none;
+  width: 100%;
 }
 
 .chapter-card {
   background: var(--surface);
-  border: var(--border);
-  border-radius: var(--r-xl);
+  border: 1.5px solid var(--line);
+  border-radius: 26px;
   padding: 20px 22px;
   box-shadow: var(--shadow-md);
   margin-bottom: 20px;
@@ -121,20 +188,20 @@
   flex-wrap: wrap;
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 2px dashed var(--bg-dot);
+  border-bottom: 1.5px dashed var(--line);
 }
 .chapter-badge {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  border: var(--border-thin);
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
   font-family: var(--font-zh);
-  font-size: 1.35rem;
+  font-size: 1.38rem;
   font-weight: 700;
+  color: #3B2C24;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 3px 0 var(--ink);
+  box-shadow: var(--shadow-xs);
   flex-shrink: 0;
 }
 
@@ -147,19 +214,26 @@
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
-  padding: 11px 13px;
-  border-radius: var(--r-md);
+  padding: 12px 14px;
+  border-radius: 18px;
   background: var(--surface);
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow-xs);
   gap: 4px;
+}
+.day-node:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-sm);
 }
 .day-node.is-done {
   background: var(--mint-soft);
-  border-color: var(--ink);
+  border-color: rgba(82, 190, 128, 0.35);
 }
 .day-node.is-current {
   background: var(--butter);
-  color: #231F20;
-  box-shadow: var(--shadow-md);
+  color: #3B2C24;
+  border-color: var(--butter);
+  box-shadow: 0 4px 0 var(--butter-lip);
 }
 .day-node .dn-top {
   width: 100%;
@@ -170,6 +244,7 @@
   font-weight: 800;
   color: var(--ink-soft);
 }
+.day-node.is-current .dn-top { color: #5C4308; }
 .day-node .dn-title {
   font-size: 0.9rem;
   font-weight: 800;
@@ -201,8 +276,8 @@
   position: sticky;
   top: calc(var(--nav-h) + 16px);
   background: var(--surface);
-  border: var(--border);
-  border-radius: var(--r-lg);
+  border: 1.5px solid var(--line);
+  border-radius: 24px;
   box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;
@@ -210,8 +285,8 @@
   overflow: hidden;
 }
 .atlas-controls {
-  padding: 12px;
-  border-bottom: 2px dashed var(--bg-dot);
+  padding: 13px;
+  border-bottom: 1.5px dashed var(--line);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -223,7 +298,7 @@
 .rad-row {
   width: 100%;
   border: none;
-  border-bottom: 1.5px solid var(--bg-dot);
+  border-bottom: 1px solid var(--line);
   border-radius: 0;
   padding: 10px 14px;
   background: transparent;
@@ -241,14 +316,14 @@
 }
 .rad-row.chosen {
   background: var(--butter);
-  color: #231F20;
+  color: #3B2C24;
 }
 .rad-row .zh { font-size: 1.7rem; text-align: center; }
 
 .atlas-desk {
   background: var(--surface);
-  border: var(--border);
-  border-radius: var(--r-xl);
+  border: 1.5px solid var(--line);
+  border-radius: 28px;
   padding: 24px 26px;
   box-shadow: var(--shadow-md);
   min-width: 0;
@@ -261,23 +336,24 @@
   align-items: center;
   padding: 18px;
   background: var(--surface-alt);
-  border: var(--border-thin);
-  border-radius: var(--r-lg);
+  border: 1.5px solid var(--line);
+  border-radius: 22px;
   margin: 14px 0 20px;
 }
 .dna-svg-box {
   width: 186px;
   height: 186px;
   background: #FFFDF8;
-  border: var(--border-thin);
-  border-radius: var(--r-md);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   overflow: hidden;
+  box-shadow: var(--shadow-xs);
 }
-[data-theme="moonlit"] .dna-svg-box { background: #1F263D; }
+[data-theme="moonlit"] .dna-svg-box { background: #221E32; }
 .dna-svg-box svg { width: 170px; height: 170px; }
 
 .dna-parts-row {
@@ -297,14 +373,15 @@
 .dna-part-btn .zh { font-size: 1.9rem; line-height: 1.1; }
 .dna-part-btn.is-active {
   background: var(--butter);
-  color: #231F20;
+  color: #3B2C24;
+  border-color: var(--butter);
 }
 
 /* Visual Phonetic Family Mind-Map Bubbles */
 .mindmap-hub {
   background: var(--sky-soft);
-  border: var(--border-thin);
-  border-radius: var(--r-lg);
+  border: 1.5px solid rgba(89, 179, 218, 0.28);
+  border-radius: 22px;
   padding: 18px;
   margin: 18px 0;
 }
@@ -318,7 +395,7 @@
   flex-direction: column;
   padding: 10px 14px;
   min-width: 96px;
-  border-radius: var(--r-lg);
+  border-radius: 18px;
   background: var(--surface);
   gap: 2px;
 }
@@ -332,10 +409,10 @@
   align-items: center;
   padding: 11px 14px;
   background: var(--surface);
-  border: var(--border-thin);
-  border-radius: var(--r-md);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
   margin-bottom: 8px;
-  box-shadow: 0 2px 0 var(--ink);
+  box-shadow: var(--shadow-xs);
 }
 
 /* Library & Timetable */
@@ -353,18 +430,22 @@
 .slide-iframe {
   width: 100%;
   aspect-ratio: 16 / 9;
-  border: var(--border);
-  border-radius: var(--r-lg);
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
   background: var(--surface);
   margin: 14px 0;
+  box-shadow: var(--shadow-sm);
 }
 
 /* Footer */
 .site-footer {
   margin-top: auto;
-  border-top: var(--border);
-  background: var(--surface);
+  border-top: 1.5px solid var(--line);
+  background: rgba(255, 252, 246, 0.82);
   padding: 16px 20px;
+}
+[data-theme="moonlit"] .site-footer {
+  background: rgba(34, 30, 48, 0.82);
 }
 .footer-inner {
   max-width: var(--max-w);
@@ -381,7 +462,10 @@
   .atlas-grid { grid-template-columns: 1fr; }
   .atlas-sidebar { position: static; max-height: 300px; }
   .dna-stage { grid-template-columns: 1fr; justify-items: center; }
-  .journey-top-card { grid-template-columns: 1fr; }
+  .journey-top-card { flex-direction: column; min-height: 0; }
+  .journey-map-bg { position: relative; height: 180px; object-position: center; }
+  .journey-map-veil { display: none; }
+  .journey-map-content { max-width: 100%; padding: 18px 20px; }
 }
 @media (max-width: 680px) {
   .word-pill-row { grid-template-columns: auto 1fr auto; }

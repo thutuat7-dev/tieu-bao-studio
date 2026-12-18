@@ -1,7 +1,7 @@
 /* ==========================================================================
-   TIỂU BAO POP STUDIO — DESIGN TOKENS
-   Playful Bumpy-style thick-ink comic charm × Colorful Modern Chinoiserie
-   Sunny Cream Day Mode + Cozy Lantern Night Mode (Đêm Đèn Lồng)
+   TIỂU BAO STORYBOOK STUDIO — DESIGN TOKENS (v3.0)
+   Soft, Pillowy Japanese Picture-Book Aesthetic × Warm Modern Chinoiserie
+   Zero harsh black borders — delicate warm paper hairlines & plush cushions
    ========================================================================== */
 
 @font-face {
@@ -11,55 +11,71 @@
 }
 
 :root {
-  /* Surfaces & Ink */
-  --bg:           #FFF6E3;   /* Sunny Butter Cream canvas */
-  --bg-dot:       #EFE1C4;   /* Subtle sketchbook polka/grid dot */
-  --surface:      #FFFDF8;   /* Warm Milk Card */
-  --surface-alt:  #FFF1D0;   /* Soft Honey Highlight */
-  --ink:          #231F20;   /* Bold Comic Marker Ink */
-  --ink-soft:     #5C544E;   /* Warm Cocoa Secondary */
-  --ink-muted:    #8D8278;   /* Soft Muted Ink */
+  /* Warm Storybook Paper & Cocoa Ink */
+  --bg:           #FDF6EC;   /* Soft Sunlit Cream Paper */
+  --bg-glow:      #FCEBD4;   /* Warm Peach Ambient Glow */
+  --surface:      #FFFFFF;   /* Pure Soft Milk Card */
+  --surface-alt:  #FBF2E4;   /* Warm Almond Inset */
+  --surface-warm: #FFF8EE;   /* Cream Highlight Surface */
+  --line:         #EFE2CE;   /* Delicate Warm Paper Hairline */
+  --line-strong:  #E2CEB4;   /* Soft Caramel Border */
 
-  /* Bumpy × Chinese Pop Accents */
-  --coral:        #EF5B4C;   /* Lantern Coral Red */
-  --coral-soft:   #FFE1DC;
-  --coral-deep:   #C83E30;
+  --ink:          #3B2C24;   /* Warm Chestnut Cocoa (No harsh black!) */
+  --ink-soft:     #735E52;   /* Gentle Milk-Tea Secondary */
+  --ink-muted:    #9F8A7C;   /* Soft Linen Muted Ink */
 
-  --butter:       #FFE066;   /* Bumpy Sunny Yellow */
-  --butter-soft:  #FFF5C2;
-  --butter-deep:  #E0A800;
+  /* Storybook Gouache Accents */
+  --coral:        #EE5D52;   /* Persimmon Lantern Coral */
+  --coral-hover:  #F56E64;
+  --coral-soft:   #FDECE9;
+  --coral-deep:   #C53F35;
+  --coral-lip:    #CC4237;
 
-  --mint:         #7ED39B;   /* Matcha Bamboo Mint */
-  --mint-soft:    #DCF7E5;
-  --mint-deep:    #2E9456;
+  --butter:       #FFD75E;   /* Honey Steamed-Bun Gold */
+  --butter-hover: #FFE17D;
+  --butter-soft:  #FFF5D6;
+  --butter-deep:  #9A6A00;
+  --butter-lip:   #DDA81B;
 
-  --sky:          #79C7E3;   /* Nyap Blue / Porcelain Sky */
-  --sky-soft:     #DCF3FB;
-  --sky-deep:     #2D7FA8;
+  --mint:         #52BE80;   /* Matcha Bamboo Jade */
+  --mint-hover:   #63CC8F;
+  --mint-soft:    #E4F7EC;
+  --mint-deep:    #257C4B;
+  --mint-lip:     #369B61;
 
-  --peach:        #FFB58A;   /* Dimsum Peach */
-  --peach-soft:   #FFE9DA;
+  --sky:          #59B3DA;   /* Porcelain Cat Blue */
+  --sky-hover:    #6EC1E4;
+  --sky-soft:     #E5F5FC;
+  --sky-deep:     #267294;
+  --sky-lip:      #398EB4;
 
-  --plum:         #C4A1FF;   /* Lantern Plum */
-  --plum-soft:    #EFE5FF;
+  --peach:        #FFA97A;   /* Apricot Dimsum Peach */
+  --peach-soft:   #FFF0E5;
+  --peach-deep:   #B65423;
 
-  /* 4-Tone Color Coding (Scientifically helpful for HSK learners!) */
-  --tone-1:       #E8483C;   /* Tone 1: High Flat (Red) */
-  --tone-2:       #E08A00;   /* Tone 2: Rising (Amber) */
-  --tone-3:       #1F9D63;   /* Tone 3: Dipping (Jade) */
-  --tone-4:       #2E76D0;   /* Tone 4: Falling (Porcelain Blue) */
-  --tone-5:       #8A7F75;   /* Neutral Tone */
+  --plum:         #A98DF2;   /* Wisteria Plum */
+  --plum-soft:    #F2ECFE;
+  --plum-deep:    #5B3FA8;
+  --plum-lip:     #8264D4;
 
-  /* Tactile Comic Outlines & Press-Down Shadows */
-  --border:       2.5px solid var(--ink);
-  --border-thin:  2px solid var(--ink);
-  --shadow-sm:    0 3px 0 var(--ink);
-  --shadow-md:    0 5px 0 var(--ink);
-  --shadow-lg:    0 7px 0 var(--ink);
-  --shadow-pop:   4px 5px 0 var(--ink);
+  /* 4-Tone Color Coding (Scientifically clear for HSK learners!) */
+  --tone-1:       #E24E42;   /* Tone 1: High Flat (Persimmon) */
+  --tone-2:       #D98400;   /* Tone 2: Rising (Amber Honey) */
+  --tone-3:       #229659;   /* Tone 3: Dipping (Bamboo Jade) */
+  --tone-4:       #2E7AC6;   /* Tone 4: Falling (Porcelain Blue) */
+  --tone-5:       #8F7D70;   /* Neutral Tone */
 
-  /* Radii — Chunky, Friendly, Squishy */
-  --r-sm:         12px;
+  /* Soft Pillowy Borders & Warm Elevation Shadows */
+  --border:       1.5px solid var(--line);
+  --border-thin:  1.5px solid var(--line);
+  --shadow-xs:    0 2px 8px rgba(105, 68, 36, 0.06);
+  --shadow-sm:    0 4px 14px -4px rgba(105, 68, 36, 0.10);
+  --shadow-md:    0 12px 28px -10px rgba(105, 68, 36, 0.14), 0 2px 6px rgba(105, 68, 36, 0.05);
+  --shadow-lg:    0 20px 44px -14px rgba(105, 68, 36, 0.18), 0 4px 12px rgba(105, 68, 36, 0.06);
+  --lip-soft:     0 3px 0 #E4D3BC;
+
+  /* Generous Storybook Radii */
+  --r-sm:         14px;
   --r-md:         18px;
   --r-lg:         24px;
   --r-xl:         30px;
@@ -73,53 +89,69 @@
 
   /* Layout & Motion */
   --nav-h:        68px;
-  --max-w:        1160px;
-  --ease-bounce:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --max-w:        1140px;
+  --ease-bounce:  cubic-bezier(0.34, 1.45, 0.64, 1);
   --ease-smooth:  cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Cozy Night Mode: Đêm Đèn Lồng (Lantern Night) */
+/* Cozy Night Mode: Đêm Đèn Lồng (Warm Lantern Glow Night Mode) */
 [data-theme="moonlit"] {
-  --bg:           #1B2136;
-  --bg-dot:       #293250;
-  --surface:      #252D47;
-  --surface-alt:  #303A5C;
-  --ink:          #FFF4DF;
-  --ink-soft:     #C8C3B8;
-  --ink-muted:    #9398AE;
+  --bg:           #1E1B2A;
+  --bg-glow:      #2C2540;
+  --surface:      #292539;
+  --surface-alt:  #332E47;
+  --surface-warm: #2E2940;
+  --line:         #3E3755;
+  --line-strong:  #4F476B;
 
-  --coral:        #FF6F61;
-  --coral-soft:   #4B2732;
-  --coral-deep:   #D84B3E;
+  --ink:          #FBF1E3;
+  --ink-soft:     #C9BDCE;
+  --ink-muted:    #93879E;
 
-  --butter:       #FFD452;
-  --butter-soft:  #4A4125;
-  --butter-deep:  #F0B400;
+  --coral:        #F36C62;
+  --coral-hover:  #F97E75;
+  --coral-soft:   #452934;
+  --coral-deep:   #FFA099;
+  --coral-lip:    #B9433B;
 
-  --mint:         #69D193;
-  --mint-soft:    #1F453B;
-  --mint-deep:    #44B372;
+  --butter:       #F7CE5B;
+  --butter-hover: #FFD972;
+  --butter-soft:  #433928;
+  --butter-deep:  #FFD972;
+  --butter-lip:   #BF9323;
 
-  --sky:          #6EC5E9;
-  --sky-soft:     #1F3D57;
-  --sky-deep:     #49A2C8;
+  --mint:         #5AC98A;
+  --mint-hover:   #6FD69B;
+  --mint-soft:    #223D37;
+  --mint-deep:    #8CE4B1;
+  --mint-lip:     #358B59;
 
-  --peach:        #FFA673;
-  --peach-soft:   #4B322A;
+  --sky:          #65BFE6;
+  --sky-hover:    #7CCCF0;
+  --sky-soft:     #22384D;
+  --sky-deep:     #9BD9F5;
+  --sky-lip:      #3980A3;
 
-  --plum:         #C9A6FF;
-  --plum-soft:    #392C54;
+  --peach:        #FFA978;
+  --peach-soft:   #44302D;
+  --peach-deep:   #FFC29E;
 
-  --tone-1:       #FF756B;
-  --tone-2:       #FFB84D;
-  --tone-3:       #5CE09B;
-  --tone-4:       #6AB2FF;
-  --tone-5:       #A6A9BC;
+  --plum:         #B399F5;
+  --plum-soft:    #362B52;
+  --plum-deep:    #D2C0FF;
+  --plum-lip:     #7C61BD;
 
-  --border:       2.5px solid #0E1220;
-  --border-thin:  2px solid #0E1220;
-  --shadow-sm:    0 3px 0 #0E1220;
-  --shadow-md:    0 5px 0 #0E1220;
-  --shadow-lg:    0 7px 0 #0E1220;
-  --shadow-pop:   4px 5px 0 #0E1220;
+  --tone-1:       #FF7D73;
+  --tone-2:       #FFC059;
+  --tone-3:       #66E09F;
+  --tone-4:       #76BCFF;
+  --tone-5:       #ABA2B5;
+
+  --border:       1.5px solid var(--line);
+  --border-thin:  1.5px solid var(--line);
+  --shadow-xs:    0 2px 8px rgba(8, 5, 18, 0.25);
+  --shadow-sm:    0 6px 18px -4px rgba(8, 5, 18, 0.32);
+  --shadow-md:    0 14px 32px -10px rgba(8, 5, 18, 0.42);
+  --shadow-lg:    0 22px 48px -14px rgba(8, 5, 18, 0.52);
+  --lip-soft:     0 3px 0 #171422;
 }

@@ -34,51 +34,59 @@ function renderPlaygroundPage() {
     `
       <div class="arcade-grid">
         <div class="arcade-card card-mint">
-          <div class="bar">
-            <div class="arcade-icon-badge">${ic('spark', 26)}</div>
-            <span class="sticker-pill is-mint">${weakCount ? weakCount + ' từ cần cứu' : 'Đang rất vững'}</span>
+          <div class="arcade-cover">
+            ${storyArt('party', 'Tiểu Bao và Tiểu Trà cổ vũ ôn tập thông minh')}
+            <span class="sticker-pill arcade-cover-pill">${weakCount ? weakCount + ' từ cần cứu' : 'Đang rất vững'}</span>
           </div>
-          <div>
-            <h3>Ôn Thông Minh (Smart SRS)</h3>
-            <p class="muted" style="font-size:0.9rem;margin-top:4px">Tự lọc các từ bạn hay quên & từ sắp rơi trí nhớ để lật thẻ ôn nhanh trong 2 phút.</p>
+          <div class="arcade-body">
+            <div>
+              <h3>Ôn Thông Minh (Smart SRS)</h3>
+              <p class="muted" style="font-size:0.9rem;margin-top:4px">Tự lọc các từ bạn hay quên & từ sắp rơi trí nhớ để lật thẻ ôn nhanh trong 2 phút.</p>
+            </div>
+            ${btn(ic('play', 16) + ' Bắt đầu ôn ngay', 'launchSmartSrs()', 'btn-mint')}
           </div>
-          ${btn(ic('play', 16) + ' Bắt đầu ôn ngay', 'launchSmartSrs()', 'btn-mint')}
         </div>
 
         <div class="arcade-card card-coral">
-          <div class="bar">
-            <div class="arcade-icon-badge">${ic('bao', 26)}</div>
-            <span class="sticker-pill is-butter">Kỷ lục: ${st.bestArcade || 0} điểm</span>
+          <div class="arcade-cover">
+            ${storyArt('kitchen', 'Tiểu Bao và Tiểu Trà hấp bánh bao siêu tốc')}
+            <span class="sticker-pill arcade-cover-pill">Kỷ lục: ${st.bestArcade || 0} điểm</span>
           </div>
-          <div>
-            <h3>Hấp Bánh Bao 60 Giây</h3>
-            <p class="muted" style="font-size:0.9rem;margin-top:4px">Đấu trường nối cặp chữ Hán – nghĩa siêu tốc! Tạo chuỗi Combo x2, x3, x5 cực cuốn.</p>
+          <div class="arcade-body">
+            <div>
+              <h3>Hấp Bánh Bao 60 Giây</h3>
+              <p class="muted" style="font-size:0.9rem;margin-top:4px">Đấu trường nối cặp chữ Hán – nghĩa siêu tốc! Tạo chuỗi Combo x2, x3, x5 cực cuốn.</p>
+            </div>
+            ${btn(ic('play', 16) + ' Chơi 60 giây!', 'launchBaoziArcade()', 'btn-coral')}
           </div>
-          ${btn(ic('play', 16) + ' Chơi 60 giây!', 'launchBaoziArcade()', 'btn-coral')}
         </div>
 
         <div class="arcade-card card-sky">
-          <div class="bar">
-            <div class="arcade-icon-badge">${ic('sound', 26)}</div>
-            <span class="sticker-pill is-sky">4 Thanh điệu</span>
+          <div class="arcade-cover">
+            ${storyArt('tones', 'Tiểu Bao và Tiểu Trà cưỡi chim giấy qua 4 ngọn đồi thanh điệu')}
+            <span class="sticker-pill arcade-cover-pill">4 Thanh điệu</span>
           </div>
-          <div>
-            <h3>Tàu Lượn Thanh Điệu</h3>
-            <p class="muted" style="font-size:0.9rem;margin-top:4px">Nghe âm và chọn đúng đường cong thanh 1–2–3–4. Chữa dứt điểm bệnh đọc sai thanh!</p>
+          <div class="arcade-body">
+            <div>
+              <h3>Tàu Lượn Thanh Điệu</h3>
+              <p class="muted" style="font-size:0.9rem;margin-top:4px">Nghe âm và chọn đúng đường cong thanh 1–2–3–4. Chữa dứt điểm bệnh đọc sai thanh!</p>
+            </div>
+            ${btn(ic('play', 16) + ' Luyện tai ngay', 'launchToneLab()', 'btn-sky')}
           </div>
-          ${btn(ic('play', 16) + ' Luyện tai ngay', 'launchToneLab()', 'btn-sky')}
         </div>
 
         <div class="arcade-card card-plum">
-          <div class="bar">
-            <div class="arcade-icon-badge">${ic('lego', 26)}</div>
-            <span class="sticker-pill is-butter">Xếp khối Hán tự</span>
+          <div class="arcade-cover">
+            ${storyArt('lego', 'Tiểu Bao và Tiểu Trà xếp khối gỗ Hanzi Lego')}
+            <span class="sticker-pill arcade-cover-pill">Xếp khối Hán tự</span>
           </div>
-          <div>
-            <h3>Xưởng Hanzi Lego</h3>
-            <p class="muted" style="font-size:0.9rem;margin-top:4px">Lắp ghép các bộ thủ gợi nghĩa + gợi âm thành chữ Hán hoàn chỉnh siêu dễ nhớ.</p>
+          <div class="arcade-body">
+            <div>
+              <h3>Xưởng Hanzi Lego</h3>
+              <p class="muted" style="font-size:0.9rem;margin-top:4px">Lắp ghép các bộ thủ gợi nghĩa + gợi âm thành chữ Hán hoàn chỉnh siêu dễ nhớ.</p>
+            </div>
+            ${btn(ic('play', 16) + ' Xếp chữ ngay', 'launchLegoLab()', 'btn-butter')}
           </div>
-          ${btn(ic('play', 16) + ' Xếp chữ ngay', 'launchLegoLab()', 'btn-butter')}
         </div>
       </div>
 
@@ -86,7 +94,10 @@ function renderPlaygroundPage() {
         <div class="comic-card comic-card-yellow">
           <div class="bar">
             <div class="row" style="gap:14px">
-              ${baoDuo('wave', 150)}
+              <div class="row" style="gap:0">
+                ${baoAvatar('bao', 56)}
+                <span style="margin-left:-12px">${baoAvatar('tra', 56)}</span>
+              </div>
               <div>
                 <h3>Trạng thái trí nhớ của ${esc(u.name)}</h3>
                 <div class="tabs" style="margin-top:8px">

@@ -359,12 +359,18 @@ function drawFlowMatch(host, cur) {
 
       ${done ? `
         <div class="discover-center anim-pop">
-          ${baoDuo('happy', 210)}
+          ${storyArt('party', 'Tiểu Bao và Tiểu Trà chúc mừng hấp xong xửng bánh bao', 'celebration-art')}
           <h2 style="font-size:1.7rem">Nóng hổi vừa thổi vừa ăn! (+20 XP)</h2>
           <p class="muted">Bạn ghép sạch toàn bộ cặp từ rồi — mượt như lụa!</p>
         </div>
       ` : `
-        <p class="muted" style="text-align:center">Chạm 1 chữ Hán bên trái rồi chạm nghĩa đúng bên phải để hấp bánh bao!</p>
+        <div class="stage-scene-banner">
+          ${storyArt('kitchen', 'Bếp hấp bánh bao Tiểu Bao')}
+          <div>
+            <strong>Chạm 1 chữ Hán bên trái rồi chạm nghĩa đúng bên phải!</strong>
+            <span>Mỗi cặp đúng sẽ hấp chín 1 chiếc bánh bao nóng hổi và cộng điểm Combo.</span>
+          </div>
+        </div>
         <div class="match-grid">
           <div class="match-column">
             ${st.left.map(w => {
@@ -438,13 +444,19 @@ function renderToneCoasterStep(host, cur) {
         <span class="sticker-pill">Luyện tai bắt thanh 1–4</span>
       </div>
 
+      <div class="stage-scene-banner">
+        ${storyArt('tones', 'Bay cùng chim giấy qua 4 ngọn đồi thanh điệu')}
+        <div>
+          <strong>Nghe phát âm và chọn đúng đường tàu lượn thanh 1–4!</strong>
+          <span>Âm cần bắt thanh: <b style="color:var(--coral-deep)">${esc(cleanSyl)}</b> · Nghĩa: ${esc(w[2])}</span>
+        </div>
+      </div>
+
       <div class="discover-center">
-        <p class="muted">Nghe phát âm và chọn đường tàu lượn đúng cho âm đầu của từ này!</p>
         <div class="discover-hanzi-row">
           <span class="discover-hanzi" style="font-size:clamp(3rem,6vw,4.2rem)">${esc(w[0])}</span>
           ${sound(w[0], true)}
         </div>
-        <div class="sticker-pill is-butter" style="font-size:1.1rem">Âm cần đoán: <b>${esc(cleanSyl)}</b> · (${esc(w[2])})</div>
       </div>
 
       <div class="tone-grid">
@@ -522,8 +534,15 @@ function drawHanziLego(host) {
         <span class="sticker-pill is-butter">Lắp 2 mảnh tạo chữ chuẩn</span>
       </div>
 
+      <div class="stage-scene-banner">
+        ${storyArt('lego', 'Tiểu Bao và Tiểu Trà xếp khối gỗ chữ Hán')}
+        <div>
+          <strong>Lắp 2 mảnh bộ thủ tạo thành chữ có nghĩa “${esc(cur.word[2])}”</strong>
+          <span>Đọc là <span class="pinyin">${colorPinyin(cur.pinyin)}</span> — chạm từng mảnh bên dưới để đặt vào ô!</span>
+        </div>
+      </div>
+
       <div class="discover-center">
-        <p class="muted">Chọn đúng 2 mảnh bộ thủ ghép thành chữ <b>${esc(cur.word[2])}</b> (${colorPinyin(cur.pinyin)})!</p>
         <div class="lego-blueprint">
           ${[0, 1].map(idx => `
             <div class="lego-slot${st.slots[idx] ? ' is-filled' : ''}" onclick="clearLegoSlot(${idx})" title="Bấm để tháo mảnh">
@@ -617,6 +636,14 @@ function renderBrushTraceStep(host, cur) {
       <div class="stage-tag-row">
         <span class="sticker-pill is-coral">${ic('brush', 16)} ${esc(cur.label || 'Xưởng Vẽ Bút Lông')}</span>
         <span class="sticker-pill is-butter">Tô nét trực tiếp bằng chuột/tay</span>
+      </div>
+
+      <div class="stage-scene-banner">
+        ${storyArt('brush', 'Xưởng thư pháp Tiểu Bao và Tiểu Trà')}
+        <div>
+          <strong>Luyện nét chuẩn trong ô chữ Mễ (米字格)</strong>
+          <span>Xem Tiểu Bao vẽ mẫu thứ tự nét rồi dùng chuột hoặc tay tô theo ngay nhé!</span>
+        </div>
       </div>
 
       ${inkPane(cur.chars)}
@@ -994,7 +1021,7 @@ function renderCelebrationStep(host) {
       <div class="sticker-pill is-mint" style="z-index:2">${ic('trophy', 16)} Hoàn thành xuất sắc Ngày ${String(dayNum).padStart(2, '0')}!</div>
 
       <div style="z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px">
-        ${baoDuo('party', 235)}
+        ${storyArt('party', 'Tiểu Bao và Tiểu Trà ăn mừng hoàn thành bài học', 'celebration-art anim-bob')}
         <h2 style="font-size:2rem">Tuyệt vời ông mặt trời!</h2>
         <p class="muted">Tiểu Bao & Tiểu Trà đã đóng dấu hoàn thành cho bạn rồi!</p>
       </div>

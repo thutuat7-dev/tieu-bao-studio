@@ -1,6 +1,6 @@
 /* ==========================================================================
-   BASE STYLES — Playful Comic Surfaces, Squishy Tactile Buttons,
-   Sticker Pills, Progress Bars, Confetti & Accessible Focus States
+   BASE STYLES (v3.0) — Pillowy Storybook Surfaces, Tactile Candy-Cushion
+   Buttons (Zero harsh black strokes!), Soft Sticker Pills & Smooth Motion
    ========================================================================== */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -11,20 +11,29 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--bg);
-  background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
-  background-size: 24px 24px;
+  background-image:
+    radial-gradient(circle at 12% 10%, var(--bg-glow) 0%, transparent 45%),
+    radial-gradient(circle at 88% 18%, rgba(255, 224, 178, 0.35) 0%, transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(228, 245, 236, 0.45) 0%, transparent 45%);
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-ui);
   font-weight: 600;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  transition: background-color 260ms var(--ease-smooth), color 260ms var(--ease-smooth);
+  transition: background-color 280ms var(--ease-smooth), color 280ms var(--ease-smooth);
+}
+
+[data-theme="moonlit"] body {
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(243, 108, 98, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 86% 20%, rgba(101, 191, 230, 0.10) 0%, transparent 40%);
 }
 
 img, svg { max-width: 100%; display: block; }
 h1, h2, h3, h4, p { margin: 0; }
-h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; font-weight: 800; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.22; font-weight: 800; color: var(--ink); }
 
 a { color: var(--coral-deep); text-decoration: none; font-weight: 700; }
 a:hover { text-decoration: underline; }
@@ -37,7 +46,7 @@ a:hover { text-decoration: underline; }
   font-family: var(--font-display);
   font-size: 0.78rem;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
@@ -50,20 +59,20 @@ a:hover { text-decoration: underline; }
 .t5 { color: var(--tone-5); }
 
 :focus-visible {
-  outline: 3px solid var(--sky-deep);
+  outline: 3px solid var(--sky);
   outline-offset: 2px;
 }
 
 /* ==========================================================================
-   SQUISHY BUMPY COMIC BUTTONS (Press-down 3D comic feel!)
+   SOFT CANDY-CUSHION BUTTONS (Tactile 3D lip, zero harsh black outline!)
    ========================================================================== */
 button, .btn-link {
   font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--ink);
   background: var(--surface);
-  border: var(--border-thin);
+  border: 1.5px solid var(--line-strong);
   border-radius: var(--r-md);
   padding: 10px 18px;
   cursor: pointer;
@@ -72,21 +81,25 @@ button, .btn-link {
   justify-content: center;
   gap: 8px;
   line-height: 1.2;
-  box-shadow: var(--shadow-sm);
-  transition: transform 110ms var(--ease-bounce), box-shadow 110ms var(--ease-bounce), background-color 140ms ease;
+  box-shadow: var(--lip-soft), var(--shadow-xs);
+  transition: transform 140ms var(--ease-bounce), box-shadow 140ms var(--ease-bounce), background-color 160ms ease, border-color 160ms ease;
   user-select: none;
   text-decoration: none;
 }
 
 button:hover:not(:disabled), .btn-link:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 5px 0 #DFCCB4, 0 10px 20px -8px rgba(105, 68, 36, 0.16);
   text-decoration: none;
+}
+[data-theme="moonlit"] button:hover:not(:disabled),
+[data-theme="moonlit"] .btn-link:hover {
+  box-shadow: 0 5px 0 #14111E, 0 10px 22px -8px rgba(0, 0, 0, 0.45);
 }
 
 button:active:not(:disabled), .btn-link:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--ink);
+  box-shadow: 0 1px 0 #DFCCB4;
 }
 
 button:disabled {
@@ -96,81 +109,108 @@ button:disabled {
   transform: none;
 }
 
-/* Color Variants */
+/* Color Variants — Lush Storybook Cushion Lips */
 .btn-coral, .cta, .btn-primary {
   background: var(--coral);
   color: #FFFDF8;
-  border-color: var(--ink);
+  border-color: var(--coral);
+  box-shadow: 0 4px 0 var(--coral-lip), 0 10px 22px -6px rgba(238, 93, 82, 0.36);
 }
 .btn-coral:hover:not(:disabled), .cta:hover:not(:disabled), .btn-primary:hover:not(:disabled) {
-  background: #F46B5C;
+  background: var(--coral-hover);
+  border-color: var(--coral-hover);
+  box-shadow: 0 6px 0 var(--coral-lip), 0 14px 26px -6px rgba(238, 93, 82, 0.42);
+}
+.btn-coral:active:not(:disabled), .cta:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--coral-lip);
 }
 
 .btn-butter {
   background: var(--butter);
-  color: #231F20;
+  color: #3B2C24;
+  border-color: var(--butter);
+  box-shadow: 0 4px 0 var(--butter-lip), 0 8px 18px -6px rgba(221, 168, 27, 0.32);
 }
-.btn-butter:hover:not(:disabled) { background: #FFE880; }
+.btn-butter:hover:not(:disabled) {
+  background: var(--butter-hover);
+  border-color: var(--butter-hover);
+  box-shadow: 0 6px 0 var(--butter-lip), 0 12px 22px -6px rgba(221, 168, 27, 0.38);
+}
+.btn-butter:active:not(:disabled) { box-shadow: 0 1px 0 var(--butter-lip); }
 
 .btn-mint {
   background: var(--mint);
-  color: #163622;
+  color: #FFFDF8;
+  border-color: var(--mint);
+  box-shadow: 0 4px 0 var(--mint-lip), 0 8px 18px -6px rgba(54, 155, 97, 0.30);
 }
-.btn-mint:hover:not(:disabled) { background: #90DEA9; }
+.btn-mint:hover:not(:disabled) {
+  background: var(--mint-hover);
+  border-color: var(--mint-hover);
+  box-shadow: 0 6px 0 var(--mint-lip), 0 12px 22px -6px rgba(54, 155, 97, 0.36);
+}
+.btn-mint:active:not(:disabled) { box-shadow: 0 1px 0 var(--mint-lip); }
 
 .btn-sky, .btn-indigo {
   background: var(--sky);
-  color: #142F40;
+  color: #FFFDF8;
+  border-color: var(--sky);
+  box-shadow: 0 4px 0 var(--sky-lip), 0 8px 18px -6px rgba(57, 142, 180, 0.30);
 }
-.btn-sky:hover:not(:disabled), .btn-indigo:hover:not(:disabled) { background: #8FD4EC; }
+.btn-sky:hover:not(:disabled), .btn-indigo:hover:not(:disabled) {
+  background: var(--sky-hover);
+  border-color: var(--sky-hover);
+  box-shadow: 0 6px 0 var(--sky-lip), 0 12px 22px -6px rgba(57, 142, 180, 0.36);
+}
+.btn-sky:active:not(:disabled) { box-shadow: 0 1px 0 var(--sky-lip); }
 
 .btn-peach {
   background: var(--peach);
-  color: #231F20;
+  color: #3B2C24;
+  border-color: var(--peach);
+  box-shadow: 0 4px 0 #DC8252;
 }
 
 .btn-soft, .soft {
   background: var(--surface);
   color: var(--ink);
+  border-color: var(--line-strong);
 }
 .btn-soft:hover:not(:disabled), .soft:hover:not(:disabled) {
-  background: var(--surface-alt);
+  background: var(--surface-warm);
 }
 
 .btn-ghost, .ghost-btn {
   background: transparent;
   border-color: transparent;
   box-shadow: none;
+  color: var(--ink-soft);
 }
 .btn-ghost:hover:not(:disabled), .ghost-btn:hover:not(:disabled) {
   background: var(--surface-alt);
-  border-color: var(--ink);
+  border-color: var(--line);
+  color: var(--ink);
   transform: translateY(-1px);
-  box-shadow: 0 2px 0 var(--ink);
+  box-shadow: none;
 }
 
 .btn-lg {
-  font-size: 1.15rem;
-  padding: 15px 28px;
-  border-radius: var(--r-lg);
-  border-width: 2.5px;
-  box-shadow: var(--shadow-md);
-}
-.btn-lg:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
+  font-size: 1.12rem;
+  padding: 14px 26px;
+  border-radius: 20px;
 }
 
 .btn-sm {
   font-size: 0.86rem;
-  padding: 6px 12px;
-  border-radius: var(--r-sm);
+  padding: 7px 13px;
+  border-radius: 13px;
 }
 
 .picked {
   background: var(--butter) !important;
-  color: #231F20 !important;
-  border-color: var(--ink) !important;
+  color: #3B2C24 !important;
+  border-color: var(--butter) !important;
+  box-shadow: 0 3px 0 var(--butter-lip) !important;
 }
 
 /* Circular Sound Button */
@@ -179,22 +219,29 @@ button:disabled {
   height: 44px;
   padding: 0;
   border-radius: 50%;
-  background: var(--sky);
-  color: #142F40;
+  background: var(--sky-soft);
+  color: var(--sky-deep);
+  border-color: rgba(89, 179, 218, 0.4);
+  box-shadow: 0 3px 0 rgba(89, 179, 218, 0.35);
   flex-shrink: 0;
 }
 .sound-btn.sound-lg {
   width: 56px;
   height: 56px;
   background: var(--butter);
-  color: #231F20;
+  color: #3B2C24;
+  border-color: var(--butter);
+  box-shadow: 0 4px 0 var(--butter-lip), 0 8px 18px -6px rgba(221, 168, 27, 0.35);
 }
 .sound-btn:hover:not(:disabled) {
   background: var(--butter);
+  color: #3B2C24;
+  border-color: var(--butter);
+  box-shadow: 0 4px 0 var(--butter-lip);
 }
 
 /* ==========================================================================
-   COMIC CARDS, STICKER PILLS & PROGRESS BAR
+   STORYBOOK CARDS, REAL PORTRAIT AVATARS, STICKER PILLS & PROGRESS BAR
    ========================================================================== */
 .comic-card {
   background: var(--surface);
@@ -204,50 +251,63 @@ button:disabled {
   padding: 22px 24px;
 }
 
-.comic-card-yellow { background: var(--butter-soft); }
-.comic-card-mint   { background: var(--mint-soft); }
-.comic-card-sky    { background: var(--sky-soft); }
-.comic-card-coral  { background: var(--coral-soft); }
-.comic-card-peach  { background: var(--peach-soft); }
+.comic-card-yellow { background: var(--butter-soft); border-color: rgba(221, 168, 27, 0.28); }
+.comic-card-mint   { background: var(--mint-soft);   border-color: rgba(82, 190, 128, 0.28); }
+.comic-card-sky    { background: var(--sky-soft);    border-color: rgba(89, 179, 218, 0.30); }
+.comic-card-coral  { background: var(--coral-soft);  border-color: rgba(238, 93, 82, 0.26); }
+.comic-card-peach  { background: var(--peach-soft);  border-color: rgba(255, 169, 122, 0.32); }
+
+/* Real Hand-Drawn Circular Portrait Avatars */
+.story-avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 4px 12px rgba(105, 68, 36, 0.16), 0 0 0 1.5px var(--line-strong);
+  flex-shrink: 0;
+  background: var(--butter-soft);
+}
+[data-theme="moonlit"] .story-avatar {
+  border-color: #3A3450;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
 
 .sticker-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 12px;
+  padding: 5px 13px;
   border-radius: var(--r-pill);
-  border: var(--border-thin);
+  border: 1.5px solid var(--line);
   font-family: var(--font-display);
   font-size: 0.84rem;
   font-weight: 800;
   background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 2px 0 var(--ink);
+  box-shadow: var(--shadow-xs);
   white-space: nowrap;
 }
-.sticker-pill.is-coral  { background: var(--coral); color: #FFFDF8; }
-.sticker-pill.is-butter { background: var(--butter); color: #231F20; }
-.sticker-pill.is-mint   { background: var(--mint); color: #163622; }
-.sticker-pill.is-sky    { background: var(--sky); color: #142F40; }
-.sticker-pill.is-peach  { background: var(--peach); color: #231F20; }
-.sticker-pill.is-plum   { background: var(--plum); color: #231F20; }
+.sticker-pill.is-coral  { background: var(--coral-soft);  color: var(--coral-deep);  border-color: rgba(238, 93, 82, 0.26); }
+.sticker-pill.is-butter { background: var(--butter-soft); color: var(--butter-deep); border-color: rgba(221, 168, 27, 0.32); }
+.sticker-pill.is-mint   { background: var(--mint-soft);   color: var(--mint-deep);   border-color: rgba(82, 190, 128, 0.30); }
+.sticker-pill.is-sky    { background: var(--sky-soft);    color: var(--sky-deep);    border-color: rgba(89, 179, 218, 0.32); }
+.sticker-pill.is-peach  { background: var(--peach-soft);  color: var(--peach-deep);  border-color: rgba(255, 169, 122, 0.32); }
+.sticker-pill.is-plum   { background: var(--plum-soft);   color: var(--plum-deep);   border-color: rgba(169, 141, 242, 0.32); }
 
-/* Chunky Animated Progress Bar */
+/* Soft Smooth Glossy Progress Bar */
 .chunky-progress {
   position: relative;
-  height: 18px;
-  background: var(--surface);
-  border: var(--border-thin);
+  height: 16px;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--line);
   border-radius: var(--r-pill);
   overflow: hidden;
   flex: 1;
 }
 .chunky-progress-fill {
   height: 100%;
-  background: var(--mint);
-  border-right: 2px solid var(--ink);
+  background: linear-gradient(90deg, var(--mint) 0%, #78D99F 100%);
   border-radius: var(--r-pill);
-  transition: width 360ms var(--ease-bounce);
+  transition: width 400ms var(--ease-bounce);
   position: relative;
 }
 .chunky-progress-fill::after {
@@ -258,7 +318,7 @@ button:disabled {
   right: 8px;
   height: 4px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.5);
 }
 
 /* Form Controls */
@@ -268,19 +328,20 @@ input[type="file"],
 textarea,
 select {
   font-family: var(--font-ui);
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--ink);
   background: var(--surface);
-  border: var(--border-thin);
+  border: 1.5px solid var(--line-strong);
   border-radius: var(--r-md);
   padding: 10px 14px;
   outline: none;
-  box-shadow: 0 2px 0 var(--ink);
+  box-shadow: inset 0 2px 4px rgba(105, 68, 36, 0.04);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 input:focus, textarea:focus, select:focus {
   border-color: var(--coral);
-  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(238, 93, 82, 0.14);
 }
 textarea { width: 100%; resize: vertical; }
 
@@ -294,24 +355,25 @@ textarea { width: 100%; resize: vertical; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
+  padding: 6px 13px;
   background: var(--surface);
-  border: var(--border-thin);
+  border: 1.5px solid var(--line-strong);
   border-radius: var(--r-pill);
   color: var(--ink);
   font-size: 0.86rem;
-  box-shadow: 0 2px 0 var(--ink);
+  box-shadow: var(--shadow-xs);
+  transition: background-color 140ms ease, transform 140ms ease;
 }
-.links a:hover { background: var(--butter); text-decoration: none; }
+.links a:hover { background: var(--butter-soft); transform: translateY(-1px); text-decoration: none; }
 
 /* Details / Foldable Drawer */
 details {
   background: var(--surface);
-  border: var(--border-thin);
+  border: var(--border);
   border-radius: var(--r-md);
-  padding: 10px 14px;
+  padding: 11px 16px;
   margin-top: 12px;
-  box-shadow: 0 2px 0 var(--ink);
+  box-shadow: var(--shadow-xs);
 }
 details > summary {
   cursor: pointer;
@@ -324,9 +386,9 @@ details > summary {
   gap: 8px;
 }
 details > summary::-webkit-details-marker { display: none; }
-details > summary::after { content: '▾'; font-size: 1rem; transition: transform 180ms; }
+details > summary::after { content: '▾'; font-size: 1rem; transition: transform 180ms; color: var(--ink-soft); }
 details[open] > summary::after { transform: rotate(180deg); }
-.fold-body { padding-top: 10px; border-top: 2px dashed var(--bg-dot); margin-top: 10px; }
+.fold-body { padding-top: 10px; border-top: 1.5px dashed var(--line); margin-top: 10px; }
 
 /* Toast */
 .toast {
@@ -336,14 +398,13 @@ details[open] > summary::after { transform: rotate(180deg); }
   transform: translateX(-50%);
   z-index: 200;
   background: var(--ink);
-  color: var(--bg);
+  color: #FFFDF8;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   padding: 11px 22px;
   border-radius: var(--r-pill);
-  border: 2.5px solid var(--butter);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 12px 28px rgba(59, 44, 36, 0.28);
   pointer-events: none;
   animation: toastPop 260ms var(--ease-bounce);
 }
@@ -351,15 +412,15 @@ details[open] > summary::after { transform: rotate(180deg); }
 
 /* Animations */
 @keyframes toastPop {
-  from { opacity: 0; transform: translate(-50%, 16px) scale(0.9); }
+  from { opacity: 0; transform: translate(-50%, 16px) scale(0.92); }
   to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
 }
 @keyframes stageIn {
-  from { opacity: 0; transform: translateX(26px) scale(0.98); }
-  to   { opacity: 1; transform: translateX(0) scale(1); }
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 @keyframes popIn {
-  0%   { opacity: 0; transform: scale(0.86); }
+  0%   { opacity: 0; transform: scale(0.88); }
   70%  { transform: scale(1.03); }
   100% { opacity: 1; transform: scale(1); }
 }
@@ -375,13 +436,13 @@ details[open] > summary::after { transform: rotate(180deg); }
 }
 @keyframes confettiDrop {
   0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
-  100% { transform: translateY(260px) rotate(540deg); opacity: 0; }
+  100% { transform: translateY(280px) rotate(540deg); opacity: 0; }
 }
 
-.anim-stage { animation: stageIn 300ms var(--ease-bounce); }
+.anim-stage { animation: stageIn 300ms var(--ease-smooth); }
 .anim-pop   { animation: popIn 280ms var(--ease-bounce); }
 .anim-shake { animation: shakeNo 320ms ease; }
-.anim-bob   { animation: floatBob 3.2s ease-in-out infinite; }
+.anim-bob   { animation: floatBob 3.4s ease-in-out infinite; }
 
 .svg-defs-hidden { position: absolute; width: 0; height: 0; pointer-events: none; }
 
