@@ -1,91 +1,125 @@
 /* ==========================================================================
-   TIỂU BAO · SỔ HỌC TIẾNG TRUNG 90 NGÀY
-   Design Tokens — "Sổ Hành Trình Màu Nước trên Giấy Dó"
-   Strictly 12 mineral pigment tokens + Đêm Trăng dark mode.
-   NO #000000, NO #FFFFFF, NO linear gradients, NO glassmorphism.
+   TIỂU BAO POP STUDIO — DESIGN TOKENS
+   Playful Bumpy-style thick-ink comic charm × Colorful Modern Chinoiserie
+   Sunny Cream Day Mode + Cozy Lantern Night Mode (Đêm Đèn Lồng)
    ========================================================================== */
 
-:root {
-  /* Light mode — Giấy dó (warm fibrous handmade paper) */
-  --paper: #F2ECDF;
-  --paper-deep: #E7DECB;
-  --paper-edge: #D6CBB3;
-  --paper-card: #EFE8D9;
-  --ink: #2A2724;
-  --ink-soft: #5E574E;
-  --ink-faint: #8A8174;
+@font-face {
+  font-family: 'NunitoLocal';
+  src: url('../assets/fonts/nunito.ttf') format('truetype');
+  font-display: swap;
+}
 
-  /* Mineral accent pigments (15–20% max visual surface) */
-  --indigo: #2F4B7C;      /* Chàm — links, focus, semantic/primary accent */
-  --indigo-wash: rgba(47, 75, 124, 0.10);
-  --cinnabar: #B0392B;    /* Son triện — seals, phonetic/active accent, milestones */
-  --cinnabar-wash: rgba(176, 57, 43, 0.10);
-  --willow: #7E8F5E;      /* Lục liễu — completed ticks, mastered states */
-  --willow-wash: rgba(126, 143, 94, 0.13);
-  --lotus: #E2A9A1;       /* Hồng sen — text selection, soft blossom highlights */
-  --lotus-wash: rgba(226, 169, 161, 0.22);
-  --ochre: #D9B566;       /* Vàng đất — sun, bamboo ruler, dashed footpath */
-  --ochre-wash: rgba(217, 181, 102, 0.18);
-  --mist: #AFBCCB;        /* Xanh sương — distant mountains, subtle tint */
-  --persimmon: #C9643B;   /* Cam hồng (thị) — rare architectural portal accents */
-  --seal-ink: #F2ECDF;
+:root {
+  /* Surfaces & Ink */
+  --bg:           #FFF6E3;   /* Sunny Butter Cream canvas */
+  --bg-dot:       #EFE1C4;   /* Subtle sketchbook polka/grid dot */
+  --surface:      #FFFDF8;   /* Warm Milk Card */
+  --surface-alt:  #FFF1D0;   /* Soft Honey Highlight */
+  --ink:          #231F20;   /* Bold Comic Marker Ink */
+  --ink-soft:     #5C544E;   /* Warm Cocoa Secondary */
+  --ink-muted:    #8D8278;   /* Soft Muted Ink */
+
+  /* Bumpy × Chinese Pop Accents */
+  --coral:        #EF5B4C;   /* Lantern Coral Red */
+  --coral-soft:   #FFE1DC;
+  --coral-deep:   #C83E30;
+
+  --butter:       #FFE066;   /* Bumpy Sunny Yellow */
+  --butter-soft:  #FFF5C2;
+  --butter-deep:  #E0A800;
+
+  --mint:         #7ED39B;   /* Matcha Bamboo Mint */
+  --mint-soft:    #DCF7E5;
+  --mint-deep:    #2E9456;
+
+  --sky:          #79C7E3;   /* Nyap Blue / Porcelain Sky */
+  --sky-soft:     #DCF3FB;
+  --sky-deep:     #2D7FA8;
+
+  --peach:        #FFB58A;   /* Dimsum Peach */
+  --peach-soft:   #FFE9DA;
+
+  --plum:         #C4A1FF;   /* Lantern Plum */
+  --plum-soft:    #EFE5FF;
+
+  /* 4-Tone Color Coding (Scientifically helpful for HSK learners!) */
+  --tone-1:       #E8483C;   /* Tone 1: High Flat (Red) */
+  --tone-2:       #E08A00;   /* Tone 2: Rising (Amber) */
+  --tone-3:       #1F9D63;   /* Tone 3: Dipping (Jade) */
+  --tone-4:       #2E76D0;   /* Tone 4: Falling (Porcelain Blue) */
+  --tone-5:       #8A7F75;   /* Neutral Tone */
+
+  /* Tactile Comic Outlines & Press-Down Shadows */
+  --border:       2.5px solid var(--ink);
+  --border-thin:  2px solid var(--ink);
+  --shadow-sm:    0 3px 0 var(--ink);
+  --shadow-md:    0 5px 0 var(--ink);
+  --shadow-lg:    0 7px 0 var(--ink);
+  --shadow-pop:   4px 5px 0 var(--ink);
+
+  /* Radii — Chunky, Friendly, Squishy */
+  --r-sm:         12px;
+  --r-md:         18px;
+  --r-lg:         24px;
+  --r-xl:         30px;
+  --r-pill:       999px;
 
   /* Typography */
-  --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
-  --font-editorial: 'Cormorant Garamond', Georgia, serif;
-  --font-ghost: 'Big Shoulders Display', Impact, sans-serif;
-  --font-body: 'Be Vietnam Pro', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
-  --font-hand: 'Patrick Hand', 'Dancing Script', cursive;
-  --font-zh: 'Noto Serif SC', 'Kaiti SC', 'STKaiti', 'Songti SC', 'PingFang SC', 'Microsoft YaHei', serif;
-  --font-zh-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  --font-seal: 'Noto Serif TC', 'Noto Serif SC', serif;
+  --font-display: 'Baloo 2', 'Nunito', 'NunitoLocal', system-ui, sans-serif;
+  --font-ui:      'Nunito', 'NunitoLocal', system-ui, -apple-system, sans-serif;
+  --font-zh:      'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-zh-calli:'Noto Serif SC', 'Songti SC', serif;
 
-  /* Spacing & Layout */
-  --max-w: 1220px;
-  --nav-h: 58px;
-  --radius: 2px;
-  --radius-sm: 1px;
-  --shadow-paper: 2px 3px 0 var(--paper-edge);
-  --shadow-paper-lg: 4px 5px 0 var(--paper-edge);
-
-  /* Motion Choreography */
-  --ease-ink: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-seal: 220ms;
-  --dur-stamp: 300ms;
-  --dur-flip: 400ms;
-  --dur-page: 360ms;
-  --dur-path: 1400ms;
+  /* Layout & Motion */
+  --nav-h:        68px;
+  --max-w:        1160px;
+  --ease-bounce:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth:  cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Dark mode — "Đêm trăng" (Moonlit ink study night) */
-[data-theme='moonlit'] {
-  --paper: #1E2229;
-  --paper-deep: #262C36;
-  --paper-edge: #3B4454;
-  --paper-card: #222730;
-  --ink: #E9E2D3;
-  --ink-soft: #B5ADA0;
-  --ink-faint: #847E74;
+/* Cozy Night Mode: Đêm Đèn Lồng (Lantern Night) */
+[data-theme="moonlit"] {
+  --bg:           #1B2136;
+  --bg-dot:       #293250;
+  --surface:      #252D47;
+  --surface-alt:  #303A5C;
+  --ink:          #FFF4DF;
+  --ink-soft:     #C8C3B8;
+  --ink-muted:    #9398AE;
 
-  --indigo: #698BC4;
-  --indigo-wash: rgba(105, 139, 196, 0.16);
-  --cinnabar: #DF6B5C;
-  --cinnabar-wash: rgba(223, 107, 92, 0.15);
-  --willow: #A6B884;
-  --willow-wash: rgba(166, 184, 132, 0.16);
-  --lotus: #ECC2BC;
-  --lotus-wash: rgba(236, 194, 188, 0.18);
-  --ochre: #E6CB88;
-  --ochre-wash: rgba(230, 203, 136, 0.15);
-  --mist: #C4D1DE;
-  --persimmon: #E28B66;
-  --seal-ink: #1E2229;
-}
+  --coral:        #FF6F61;
+  --coral-soft:   #4B2732;
+  --coral-deep:   #D84B3E;
 
-@font-face {
-  font-family: 'Nunito';
-  src: url('../assets/fonts/nunito.ttf') format('truetype');
-  font-weight: 400 800;
-  font-display: swap;
+  --butter:       #FFD452;
+  --butter-soft:  #4A4125;
+  --butter-deep:  #F0B400;
+
+  --mint:         #69D193;
+  --mint-soft:    #1F453B;
+  --mint-deep:    #44B372;
+
+  --sky:          #6EC5E9;
+  --sky-soft:     #1F3D57;
+  --sky-deep:     #49A2C8;
+
+  --peach:        #FFA673;
+  --peach-soft:   #4B322A;
+
+  --plum:         #C9A6FF;
+  --plum-soft:    #392C54;
+
+  --tone-1:       #FF756B;
+  --tone-2:       #FFB84D;
+  --tone-3:       #5CE09B;
+  --tone-4:       #6AB2FF;
+  --tone-5:       #A6A9BC;
+
+  --border:       2.5px solid #0E1220;
+  --border-thin:  2px solid #0E1220;
+  --shadow-sm:    0 3px 0 #0E1220;
+  --shadow-md:    0 5px 0 #0E1220;
+  --shadow-lg:    0 7px 0 #0E1220;
+  --shadow-pop:   4px 5px 0 #0E1220;
 }

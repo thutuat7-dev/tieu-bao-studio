@@ -1,235 +1,271 @@
 /* ==========================================================================
-   INK-ART.JS — Custom Hand-Drawn Ink Icons, Tiểu Bao 8-Pose Character System,
-   Architectural Dividers, BambooRuler, Carved Seals & Zero-Emoji Radical Art
+   INK-ART.JS — Bumpy-Style Thick-Outline Comic Mascot Duo (Tiểu Bao & Tiểu Trà),
+   Chinese Pop Motifs, Tone Rollercoaster SVGs & Color-Coded Pinyin Engine
    ========================================================================== */
 
-const INK_PATHS = {
-  book: 'M12 6.5C8 4 4 4.5 2.5 5.5V19.5C5 18.2 9 18.5 12 20.5C15 18.5 19 18.2 21.5 19.5V5.5C20 4.5 16 4 12 6.5ZM12 6.5V20.5',
-  scroll: 'M6 5H18V19H6ZM4 4.5H20M4 19.5H20M9.5 9V15M14.5 9V14',
-  cal: 'M4 6H20V20H4ZM8 3.5V7.5M16 3.5V7.5M4 10.5H20M8 14.5H9.5M12 14.5H13.5M16 14.5H17.5M8 17.5H9.5M12 17.5H13.5',
-  radical: 'M4 5H20M12 5V20M7 10.5H17M8 10.5L6.5 17M16 10.5L17.5 17',
-  cards: 'M6 7H4V20H16V18M8 4H20V16H8ZM11 8.5H17M11 12H15',
-  folder: 'M3 6.5H10L12 9H21V19.5H3ZM3 11H21',
-  pen: 'M4 19.5L6 14.5L16.5 4C17.8 2.8 19.5 4.5 18.3 5.8L7.8 16.3L4 19.5ZM14.5 6L17.5 9M12.5 20H20.5',
-  sound: 'M3.5 9.5H7.5L12.5 5.5V18.5L7.5 14.5H3.5ZM16 9.2C17.8 10.8 17.8 13.2 16 14.8M18.8 6.5C22.2 9.5 22.2 14.5 18.8 17.5',
-  right: 'M5 12H19M13.5 6.5L19 12L13.5 17.5',
-  left: 'M15.5 6.5L9.5 12L15.5 17.5',
-  next: 'M9 6.5L15 12L9 17.5',
-  down: 'M6.5 9L12 15L17.5 9',
-  close: 'M5.5 5.5L18.5 18.5M18.5 5.5L5.5 18.5',
-  star: 'M12 3.2L14.5 9L20.8 9.6L16 13.8L17.4 20L12 16.7L6.6 20L8 13.8L3.2 9.6L9.5 9Z',
-  download: 'M12 4V15M7.5 11L12 15.5L16.5 11M4.5 19.5H19.5',
-  flip: 'M4.5 11A7.5 7.5 0 0 1 18.2 7M19.5 4.5V8H16M19.5 13A7.5 7.5 0 0 1 5.8 17M4.5 19.5V16H8',
-  search: 'M10.5 17A6.5 6.5 0 1 0 10.5 4A6.5 6.5 0 0 0 10.5 17ZM15.5 15.5L20 20',
-  check: 'M5 12.5L9.5 17L19 7',
-  spark: 'M12 3V21M3 12H21M6.5 6.5L17.5 17.5M17.5 6.5L6.5 17.5'
+const INK_ICONS = {
+  home:    '<path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-6h5v6"/>',
+  game:    '<rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/>',
+  map:     '<path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5V6.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
+  lantern: '<path d="M12 2v3M12 19v3"/><rect x="6" y="5" width="12" height="14" rx="6"/><path d="M9.5 5.2c-1 4-1 9.6 0 13.6M14.5 5.2c1 4 1 9.6 0 13.6"/>',
+  sound:   '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.2 6a8.5 8.5 0 0 1 0 12"/>',
+  play:    '<polygon points="7,5 20,12 7,19" fill="currentColor" stroke="currentColor"/>',
+  book:    '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/>',
+  brush:   '<path d="M18.5 3.5l2 2-9.5 9.5-3.5 1 1-3.5 9.5-9.5z"/><path d="M4 20c1.5-2.5 4-2.5 5-1s-.5 2.5-3 2.5c-1.5 0-2-.8-2-1.5z"/>',
+  chat:    '<path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-4.5 3.5V17H7a3 3 0 0 1-3-3V6z"/>',
+  lego:    '<path d="M7 7V5a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v2m3 0V5a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v2"/><rect x="4" y="7" width="16" height="13" rx="3"/>',
+  spark:   '<path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3L12 2z" fill="currentColor"/>',
+  flame:   '<path d="M12 2c1.5 3.5 5.5 5.5 5.5 10.5a5.5 5.5 0 1 1-11 0c0-2.5 1.3-4.7 2.8-6.2.3 1.7 1.5 2.5 2.4 2.5-.5-2.6-.5-4.7.3-6.8z"/>',
+  check:   '<path d="M5 12.5l4.5 4.5L19 7"/>',
+  x:       '<path d="M6 6l12 12M18 6L6 18"/>',
+  left:    '<path d="M15 5l-7 7 7 7"/>',
+  right:   '<path d="M9 5l7 7-7 7"/>',
+  next:    '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  sun:     '<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/>',
+  moon:    '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  volOn:   '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/>',
+  volOff:  '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9l5 6M21 9l-5 6"/>',
+  folder:  '<path d="M3 6.5A2 2 0 0 1 5 4.5h4.5l2 2.5H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-11.5z"/>',
+  download:'<path d="M12 4v11M7.5 11.5L12 16l4.5-4.5"/><path d="M4 19h16"/>',
+  star:    '<path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9L12 3z"/>',
+  bao:     '<path d="M4 14.5c0-4.5 3.6-8.5 8-8.5s8 4 8 8.5c0 2.8-2.2 4.5-8 4.5s-8-1.7-8-4.5z" fill="#FFFDF8"/><path d="M9.5 6.8c.8 1.2 1.7 1.8 2.5 1.8s1.7-.6 2.5-1.8"/><circle cx="9.5" cy="13.5" r="1" fill="currentColor"/><circle cx="14.5" cy="13.5" r="1" fill="currentColor"/><path d="M10.8 15.6c.7.6 1.7.6 2.4 0"/>',
+  trophy:  '<path d="M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 15v4M8 19h8"/>',
+  pen:     '<path d="M16.5 3.5l4 4L8 20H4v-4L16.5 3.5z"/>'
 };
 
-function ic(k, cls = '') {
-  return `<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${INK_PATHS[k] || INK_PATHS.book}"/></svg>`;
+function ic(name, size = 18) {
+  const d = INK_ICONS[name] || INK_ICONS.spark;
+  return `<svg class="svg-ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 }
 
-function themeGlyph(isMoonlit) {
-  if (isMoonlit) {
-    return `<svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="12" r="4.8" fill="var(--ochre)" fill-opacity="0.55" stroke="currentColor" stroke-width="1.35"/>
-      <path d="M12 3V5.5M12 18.5V21M3 12H5.5M18.5 12H21M5.6 5.6L7.4 7.4M16.6 16.6L18.4 18.4M18.4 5.6L16.6 7.4M7.4 16.6L5.6 18.4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+/* ==========================================================================
+   BUMPY-STYLE THICK-INK COMIC MASCOT DUO:
+   - Tiểu Bao (小包): Chubby cream dumpling-pup with tiny baozi swirl & red scarf
+   - Tiểu Trà (小茶): Cheeky dusty-blue tea-cat with golden Chinese bell & tea cup
+   ========================================================================== */
+function baoAvatar(who = 'bao', size = 44) {
+  if (who === 'tra') {
+    return `<svg viewBox="0 0 80 80" width="${size}" height="${size}" aria-hidden="true">
+      <circle cx="40" cy="40" r="36" fill="#FFE066" stroke="#231F20" stroke-width="3.5"/>
+      <!-- Cat ears -->
+      <path d="M18 33L16 14l16 10z" fill="#7CA0C4" stroke="#231F20" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M62 33L64 14L48 24z" fill="#7CA0C4" stroke="#231F20" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- Head -->
+      <ellipse cx="40" cy="46" rx="24" ry="20" fill="#7CA0C4" stroke="#231F20" stroke-width="3.5"/>
+      <!-- Cheeky eyes -->
+      <ellipse cx="32" cy="44" rx="5.5" ry="6" fill="#FFFDF8" stroke="#231F20" stroke-width="2.8"/>
+      <ellipse cx="48" cy="44" rx="5.5" ry="6" fill="#FFFDF8" stroke="#231F20" stroke-width="2.8"/>
+      <circle cx="33.5" cy="44.5" r="2.6" fill="#231F20"/>
+      <circle cx="49.5" cy="44.5" r="2.6" fill="#231F20"/>
+      <!-- Whiskers & smile -->
+      <path d="M16 46h7M17 51h6M57 46h7M57 51h6" stroke="#231F20" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M36 53c2 2.2 6 2.2 8 0" fill="none" stroke="#231F20" stroke-width="2.8" stroke-linecap="round"/>
+      <!-- Red collar + golden bell -->
+      <path d="M25 63c6 3 24 3 30 0" stroke="#EF5B4C" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="40" cy="66" r="4.5" fill="#FFE066" stroke="#231F20" stroke-width="2.4"/>
     </svg>`;
   }
-  return `<svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M18.5 14.5A7 7 0 0 1 9.5 5.5A7.2 7.2 0 1 0 18.5 14.5Z" fill="var(--indigo)" fill-opacity="0.28" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+  return `<svg viewBox="0 0 80 80" width="${size}" height="${size}" aria-hidden="true">
+    <circle cx="40" cy="40" r="36" fill="#EF5B4C" stroke="#231F20" stroke-width="3.5"/>
+    <!-- Floppy cute ears -->
+    <ellipse cx="18" cy="45" rx="8" ry="12" transform="rotate(14 18 45)" fill="#FFFDF8" stroke="#231F20" stroke-width="3.5"/>
+    <ellipse cx="62" cy="45" rx="8" ry="12" transform="rotate(-14 62 45)" fill="#FFFDF8" stroke="#231F20" stroke-width="3.5"/>
+    <!-- Dumpling head -->
+    <path d="M18 46c0-15 10-25 22-25s22 10 22 25c0 12-9 19-22 19s-22-7-22-19z" fill="#FFFDF8" stroke="#231F20" stroke-width="3.5"/>
+    <!-- Baozi pleats on crown -->
+    <path d="M35 23c2 3.5 3.5 5 5 5s3-1.5 5-5M40 21v7" fill="none" stroke="#231F20" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Rosy cheeks -->
+    <ellipse cx="26" cy="49" rx="4.5" ry="2.8" fill="#FFB58A"/>
+    <ellipse cx="54" cy="49" rx="4.5" ry="2.8" fill="#FFB58A"/>
+    <!-- Eyes & nose -->
+    <circle cx="31" cy="43" r="3.1" fill="#231F20"/>
+    <circle cx="49" cy="43" r="3.1" fill="#231F20"/>
+    <ellipse cx="40" cy="47.5" rx="3" ry="2.2" fill="#231F20"/>
+    <path d="M36 53c2 2.5 6 2.5 8 0" fill="none" stroke="#231F20" stroke-width="2.6" stroke-linecap="round"/>
   </svg>`;
 }
 
-/* Interactive Sun / Moon Sky Disc (inspired by design-watercolor-scroll) */
-function sunMoonDisc(isMoonlit) {
-  if (isMoonlit) {
-    return `<svg width="46" height="46" viewBox="0 0 56 56" fill="none" aria-hidden="true">
-      <circle cx="28" cy="28" r="21" fill="var(--indigo)" fill-opacity="0.16" stroke="var(--mist)" stroke-width="1" stroke-dasharray="3 3"/>
-      <path d="M35 33A12 12 0 0 1 21 17A12.5 12.5 0 1 0 35 33Z" fill="var(--ochre)" fill-opacity="0.82" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-      <circle cx="38" cy="16" r="1.4" fill="var(--ochre)"/>
-      <circle cx="42" cy="22" r="1" fill="var(--mist)"/>
-    </svg>`;
-  }
-  return `<svg width="46" height="46" viewBox="0 0 56 56" fill="none" aria-hidden="true">
-    <circle cx="28" cy="28" r="18" fill="var(--ochre)" fill-opacity="0.58" style="filter:url(#ink-bleed)"/>
-    <circle cx="28" cy="28" r="14.5" fill="var(--ochre)" fill-opacity="0.72" stroke="var(--cinnabar)" stroke-opacity="0.45" stroke-width="1"/>
+function baoDuo(mood = 'wave', width = 230) {
+  const height = Math.round(width * 0.64);
+  const happy = mood === 'happy' || mood === 'cheer' || mood === 'party';
+  const oops = mood === 'oops';
+  const think = mood === 'think';
+
+  const baoEyes = happy
+    ? '<path d="M51 74c2.5-4 6.5-4 9 0M71 74c2.5-4 6.5-4 9 0" fill="none" stroke="#231F20" stroke-width="3.2" stroke-linecap="round"/>'
+    : oops
+    ? '<path d="M51 72l6 5m0-5l-6 5M72 72l6 5m0-5l-6 5" stroke="#231F20" stroke-width="2.8" stroke-linecap="round"/>'
+    : '<circle cx="55" cy="74" r="3.4" fill="#231F20"/><circle cx="76" cy="74" r="3.4" fill="#231F20"/>';
+
+  const baoMouth = happy
+    ? '<path d="M60 85c3 5 9 5 12 0z" fill="#EF5B4C" stroke="#231F20" stroke-width="2.4" stroke-linejoin="round"/>'
+    : oops
+    ? '<circle cx="66" cy="87" r="4" fill="#EF5B4C" stroke="#231F20" stroke-width="2.5"/>'
+    : '<path d="M61 85c2.5 3 7.5 3 10 0" fill="none" stroke="#231F20" stroke-width="2.8" stroke-linecap="round"/>';
+
+  const traEyes = happy
+    ? '<path d="M144 68c3-4 7-4 10 0M166 68c3-4 7-4 10 0" fill="none" stroke="#231F20" stroke-width="3.2" stroke-linecap="round"/>'
+    : `<ellipse cx="149" cy="68" rx="6.5" ry="7" fill="#FFFDF8" stroke="#231F20" stroke-width="3"/>
+       <ellipse cx="171" cy="68" rx="6.5" ry="7" fill="#FFFDF8" stroke="#231F20" stroke-width="3"/>
+       <circle cx="${think ? 151 : 150}" cy="${think ? 65.5 : 68.5}" r="3" fill="#231F20"/>
+       <circle cx="${think ? 173 : 172}" cy="${think ? 65.5 : 68.5}" r="3" fill="#231F20"/>`;
+
+  const sparkles = happy
+    ? `<g fill="#EF5B4C" stroke="#231F20" stroke-width="2">
+         <path d="M22 26l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FFE066"/>
+         <path d="M208 22l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#7ED39B"/>
+         <circle cx="115" cy="20" r="5" fill="#EF5B4C"/>
+       </g>`
+    : `<g>
+         <!-- Cute hanging mini Chinese red lantern -->
+         <line x1="115" y1="6" x2="115" y2="16" stroke="#231F20" stroke-width="2.5"/>
+         <rect x="103" y="16" width="24" height="22" rx="10" fill="#EF5B4C" stroke="#231F20" stroke-width="2.8"/>
+         <rect x="109" y="14" width="12" height="4" rx="1.5" fill="#FFE066" stroke="#231F20" stroke-width="2"/>
+         <rect x="109" y="36" width="12" height="4" rx="1.5" fill="#FFE066" stroke="#231F20" stroke-width="2"/>
+         <line x1="115" y1="40" x2="115" y2="48" stroke="#EF5B4C" stroke-width="3" stroke-linecap="round"/>
+       </g>`;
+
+  return `<svg viewBox="0 0 230 148" width="${width}" height="${height}" role="img" aria-label="Tiểu Bao và Tiểu Trà cổ vũ bạn học tiếng Trung">
+    ${sparkles}
+    <!-- Cozy table counter (Bumpy signature counter strip!) -->
+    <rect x="10" y="118" width="210" height="22" rx="11" fill="#EF5B4C" stroke="#231F20" stroke-width="3.5"/>
+
+    <!-- LEFT BUDDY: Tiểu Bao (Chubby cream baozi-pup!) -->
+    <g class="${happy ? 'anim-bob' : ''}">
+      <ellipse cx="36" cy="76" rx="9" ry="15" transform="rotate(16 36 76)" fill="#FFFDF8" stroke="#231F20" stroke-width="3.5"/>
+      <ellipse cx="96" cy="76" rx="9" ry="15" transform="rotate(-16 96 76)" fill="#FFFDF8" stroke="#231F20" stroke-width="3.5"/>
+      <!-- Body -->
+      <path d="M36 96c0-18 12-26 30-26s30 8 30 26v22H36V96z" fill="#FFFDF8" stroke="#231F20" stroke-width="3.5"/>
+      <!-- Red scarf -->
+      <path d="M40 99c10 7 42 7 52 0l-3 10c-12 6-34 6-46 0z" fill="#EF5B4C" stroke="#231F20" stroke-width="3" stroke-linejoin="round"/>
+      <!-- Head -->
+      <path d="M37 74c0-18 12-30 29-30s29 12 29 30c0 15-12 24-29 24S37 89 37 74z" fill="#FFFDF8" stroke="#231F20" stroke-width="3.5"/>
+      <!-- Baozi crown pleats -->
+      <path d="M59 47c2.5 4.5 4.5 6.5 7 6.5s4.5-2 7-6.5M66 44v9" fill="none" stroke="#231F20" stroke-width="2.6" stroke-linecap="round"/>
+      <!-- Rosy cheeks -->
+      <ellipse cx="47" cy="81" rx="5.5" ry="3.2" fill="#FFB58A"/>
+      <ellipse cx="85" cy="81" rx="5.5" ry="3.2" fill="#FFB58A"/>
+      ${baoEyes}
+      <ellipse cx="66" cy="79" rx="3.5" ry="2.4" fill="#231F20"/>
+      ${baoMouth}
+      <!-- Holding steamed baozi on counter -->
+      <path d="M53 118c0-9 5.8-15 13-15s13 6 13 15z" fill="#FFF5C2" stroke="#231F20" stroke-width="3"/>
+      <path d="M62 105c1.5 2.5 2.5 3.5 4 3.5s2.5-1 4-3.5" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="50" cy="113" rx="7" ry="6" fill="#FFFDF8" stroke="#231F20" stroke-width="3"/>
+      <ellipse cx="82" cy="113" rx="7" ry="6" fill="#FFFDF8" stroke="#231F20" stroke-width="3"/>
+    </g>
+
+    <!-- RIGHT BUDDY: Tiểu Trà (Cheeky slate-blue tea cat!) -->
+    <g>
+      <!-- Pointed cat ears -->
+      <path d="M132 54L129 26l22 15z" fill="#7CA0C4" stroke="#231F20" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M188 54L191 26l-22 15z" fill="#7CA0C4" stroke="#231F20" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- Body -->
+      <path d="M133 94c0-14 11-22 27-22s27 8 27 22v24h-54V94z" fill="#7CA0C4" stroke="#231F20" stroke-width="3.5"/>
+      <!-- Head -->
+      <ellipse cx="160" cy="69" rx="30" ry="24" fill="#7CA0C4" stroke="#231F20" stroke-width="3.5"/>
+      ${traEyes}
+      <!-- Whiskers -->
+      <path d="M126 70h9M127 76h8M185 70h9M185 76h8" stroke="#231F20" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M155 79c2.5 2.5 7.5 2.5 10 0" fill="none" stroke="#231F20" stroke-width="2.8" stroke-linecap="round"/>
+      <!-- Green matcha cup in paws -->
+      <path d="M148 98h24l-3 20h-18z" fill="#7ED39B" stroke="#231F20" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M150 98c4-4 16-4 20 0" fill="#FFFDF8" stroke="#231F20" stroke-width="2.5"/>
+      <ellipse cx="145" cy="109" rx="6.5" ry="5.5" fill="#7CA0C4" stroke="#231F20" stroke-width="3"/>
+      <ellipse cx="175" cy="109" rx="6.5" ry="5.5" fill="#7CA0C4" stroke="#231F20" stroke-width="3"/>
+      <!-- Golden collar bell -->
+      <circle cx="160" cy="94" r="4.5" fill="#FFE066" stroke="#231F20" stroke-width="2.4"/>
+    </g>
+  </svg>`;
+}
+
+function baoPose(mood = 'happy', size = 66) {
+  return baoAvatar(mood === 'think' || mood === 'review' ? 'tra' : 'bao', size);
+}
+
+/* ==========================================================================
+   TONE ROLLERCOASTER VISUAL CURVES (Thanh 1-2-3-4 Pitch Tracks!)
+   ========================================================================== */
+const TONE_META = {
+  1: { name: 'Thanh 1', desc: 'Ngang cao', mark: 'ˉ', color: 'var(--tone-1)', path: 'M12 18 L88 18', dot: [84, 18] },
+  2: { name: 'Thanh 2', desc: 'Leo dốc lên', mark: 'ˊ', color: 'var(--tone-2)', path: 'M14 44 Q50 32 86 14', dot: [84, 15] },
+  3: { name: 'Thanh 3', desc: 'Võng xuống lên', mark: 'ˇ', color: 'var(--tone-3)', path: 'M12 30 Q42 54 88 22', dot: [44, 44] },
+  4: { name: 'Thanh 4', desc: 'Trượt dốc mạnh', mark: 'ˋ', color: 'var(--tone-4)', path: 'M14 14 Q52 28 86 46', dot: [84, 45] }
+};
+
+function toneCurveSvg(num, width = 88) {
+  const m = TONE_META[num] || TONE_META[1];
+  return `<svg viewBox="0 0 100 56" width="${width}" height="${Math.round(width * 0.56)}" aria-hidden="true">
+    <line x1="8" y1="14" x2="92" y2="14" stroke="currentColor" stroke-opacity="0.16" stroke-dasharray="3 3"/>
+    <line x1="8" y1="30" x2="92" y2="30" stroke="currentColor" stroke-opacity="0.16" stroke-dasharray="3 3"/>
+    <line x1="8" y1="46" x2="92" y2="46" stroke="currentColor" stroke-opacity="0.16" stroke-dasharray="3 3"/>
+    <path d="${m.path}" fill="none" stroke="${m.color}" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="${m.dot[0]}" cy="${m.dot[1]}" r="5.5" fill="${m.color}" stroke="#231F20" stroke-width="2"/>
   </svg>`;
 }
 
 /* ==========================================================================
-   TIỂU BAO (小包) — 8-POSE HAND-DRAWN INK-AND-WATERCOLOR CHARACTER SYSTEM
-   Cohesive panda-dumpling scholar matching tieubao-hero.webp!
-   Moods: 'read' | 'brush' | 'happy' | 'encourage' | 'think' | 'listen' | 'review' | 'sleep'
+   COLOR-CODED PINYIN PARSER (Automatically colors every syllable by Tone 1–4!)
    ========================================================================== */
-function baoPose(mood = 'read', size = 68) {
-  const ears = `
-    <circle cx="24" cy="26" r="9.5" fill="var(--ink)" fill-opacity="0.88" stroke="var(--ink)" stroke-width="2"/>
-    <circle cx="76" cy="26" r="9.5" fill="var(--ink)" fill-opacity="0.88" stroke="var(--ink)" stroke-width="2"/>`;
-  const head = `
-    <path d="M16 56C14 34 31 23 41 21L46 15C48 13 50 16 51 14C53 12 56 16 58 21C71 23 86 35 84 57C82 81 18 82 16 56Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.3" stroke-linejoin="round"/>
-    <path d="M44 21L47 26M51 17V25M57 21L54 26" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/>
-    <ellipse cx="29" cy="59" rx="6.5" ry="3.8" fill="var(--lotus)" fill-opacity="0.65"/>
-    <ellipse cx="71" cy="59" rx="6.5" ry="3.8" fill="var(--lotus)" fill-opacity="0.65"/>`;
+const T1_CHARS = /[āēīōūǖĀĒĪŌŪǕ]/;
+const T2_CHARS = /[áéíóúǘÁÉÍÓÚǗ]/;
+const T3_CHARS = /[ǎěǐǒǔǚǍĚǏǑǓǙ]/;
+const T4_CHARS = /[àèìòùǜÀÈÌÒÙǛ]/;
 
-  let eyes = `
-    <ellipse cx="36" cy="49" rx="8.5" ry="10" transform="rotate(20 36 49)" fill="var(--ink)" fill-opacity="0.85"/>
-    <ellipse cx="64" cy="49" rx="8.5" ry="10" transform="rotate(-20 64 49)" fill="var(--ink)" fill-opacity="0.85"/>
-    <circle cx="38" cy="47" r="2.2" fill="var(--paper)"/>
-    <circle cx="62" cy="47" r="2.2" fill="var(--paper)"/>
-    <path d="M47 54H53M45 58Q50 63 55 58" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" fill="none"/>`;
+function detectTone(syllable) {
+  if (T1_CHARS.test(syllable)) return 1;
+  if (T2_CHARS.test(syllable)) return 2;
+  if (T3_CHARS.test(syllable)) return 3;
+  if (T4_CHARS.test(syllable)) return 4;
+  return 5;
+}
 
-  let prop = '';
+function stripToneMarks(py) {
+  return String(py || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[ǖǘǚǜ]/g, 'ü');
+}
 
-  if (mood === 'happy') {
-    eyes = `
-      <ellipse cx="36" cy="49" rx="8.5" ry="9.5" transform="rotate(20 36 49)" fill="var(--ink)" fill-opacity="0.85"/>
-      <ellipse cx="64" cy="49" rx="8.5" ry="9.5" transform="rotate(-20 64 49)" fill="var(--ink)" fill-opacity="0.85"/>
-      <path d="M32 49Q36 44 40 49M60 49Q64 44 68 49" stroke="var(--paper)" stroke-width="2.1" stroke-linecap="round" fill="none"/>
-      <path d="M44 56Q50 65 56 56Z" fill="var(--cinnabar)" fill-opacity="0.8" stroke="var(--ink)" stroke-width="1.6"/>`;
-    prop = `
-      <rect x="76" y="64" width="15" height="15" rx="1" fill="var(--cinnabar)" stroke="var(--ink)" stroke-width="1.7" transform="rotate(10 83 71)"/>
-      <path d="M80 71H87M83.5 67.5V74.5" stroke="var(--paper)" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M12 18L14 13L16 18L21 20L16 22L14 27L12 22L7 20Z" fill="var(--ochre)" stroke="var(--ink)" stroke-width="1.1"/>
-      <circle cx="88" cy="18" r="3" fill="var(--lotus)" stroke="var(--ink)" stroke-width="1.1"/>`;
-  } else if (mood === 'encourage') {
-    eyes = `
-      <ellipse cx="36" cy="49" rx="8.5" ry="9.5" transform="rotate(18 36 49)" fill="var(--ink)" fill-opacity="0.85"/>
-      <ellipse cx="64" cy="49" rx="8.5" ry="9.5" transform="rotate(-18 64 49)" fill="var(--ink)" fill-opacity="0.85"/>
-      <circle cx="38" cy="47" r="2.3" fill="var(--paper)"/>
-      <circle cx="62" cy="47" r="2.3" fill="var(--paper)"/>
-      <path d="M47 58Q50 55 53 58" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" fill="none"/>`;
-    prop = `
-      <ellipse cx="78" cy="74" rx="13" ry="9.5" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="1.8"/>
-      <path d="M74 66Q78 70 82 66" stroke="var(--ink)" stroke-width="1.4" fill="none"/>
-      <path d="M14 28Q18 22 22 28" stroke="var(--ochre)" stroke-width="2" stroke-linecap="round" fill="none"/>`;
-  } else if (mood === 'brush') {
-    prop = `
-      <path d="M64 78L88 52" stroke="var(--ochre)" stroke-width="4.2" stroke-linecap="round"/>
-      <path d="M64 78L88 52" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M88 52C92 47 95 49 91 55Z" fill="var(--ink)"/>
-      <ellipse cx="26" cy="80" rx="12" ry="5" fill="var(--indigo)" fill-opacity="0.35" stroke="var(--ink)" stroke-width="1.6"/>`;
-  } else if (mood === 'think') {
-    eyes = `
-      <ellipse cx="36" cy="49" rx="8.5" ry="9.5" transform="rotate(20 36 49)" fill="var(--ink)" fill-opacity="0.85"/>
-      <ellipse cx="64" cy="49" rx="8.5" ry="9.5" transform="rotate(-20 64 49)" fill="var(--ink)" fill-opacity="0.85"/>
-      <circle cx="39" cy="46" r="2.2" fill="var(--paper)"/>
-      <circle cx="65" cy="46" r="2.2" fill="var(--paper)"/>
-      <circle cx="50" cy="58" r="2.6" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
-    prop = `
-      <circle cx="77" cy="67" r="11" fill="var(--mist)" fill-opacity="0.35" stroke="var(--indigo)" stroke-width="2.2"/>
-      <path d="M85 75L93 84" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`;
-  } else if (mood === 'listen') {
-    prop = `
-      <path d="M15 47C15 16 85 16 85 47" stroke="var(--indigo)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-      <rect x="9" y="42" width="9" height="17" rx="3" fill="var(--willow)" stroke="var(--ink)" stroke-width="1.8"/>
-      <rect x="82" y="42" width="9" height="17" rx="3" fill="var(--willow)" stroke="var(--ink)" stroke-width="1.8"/>`;
-  } else if (mood === 'sleep') {
-    eyes = `
-      <ellipse cx="36" cy="50" rx="8.5" ry="9" transform="rotate(20 36 50)" fill="var(--ink)" fill-opacity="0.8"/>
-      <ellipse cx="64" cy="50" rx="8.5" ry="9" transform="rotate(-20 64 50)" fill="var(--ink)" fill-opacity="0.8"/>
-      <path d="M31 50Q36 54 41 50M59 50Q64 54 69 50" stroke="var(--paper)" stroke-width="1.9" stroke-linecap="round" fill="none"/>
-      <path d="M47 59H53" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/>`;
-    prop = `
-      <path d="M77 20H84L77 27H84" stroke="var(--indigo)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
-  } else if (mood === 'review') {
-    prop = `
-      <rect x="24" y="70" width="52" height="14" rx="1" fill="var(--indigo)" fill-opacity="0.28" stroke="var(--ink)" stroke-width="1.8"/>
-      <path d="M50 70V84" stroke="var(--ink)" stroke-width="1.5"/>`;
-  }
+function colorPinyin(py) {
+  const raw = String(py || '');
+  return raw.split(/(\s+|[-·,!?.;:，。？！])/).map(tok => {
+    if (!tok || /^[\s\-·,!?.;:，。？！]+$/.test(tok)) return esc(tok);
+    const t = detectTone(tok);
+    return `<span class="t${t}">${esc(tok)}</span>`;
+  }).join('');
+}
 
-  return `<svg width="${size}" height="${size}" viewBox="0 0 100 94" fill="none" aria-hidden="true" style="flex-shrink:0">
-    <g style="filter:url(#hand-wobble)">${ears}${head}${eyes}${prop}</g>
+/* Cute decorative clouds background SVG for Hero */
+function heroCloudsSvg() {
+  return `<svg class="hero-clouds-bg" viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M50 70c0-14 14-24 28-20 8-14 30-14 38 0 14-4 28 6 28 20H50z" fill="#FFFDF8"/>
+    <path d="M580 55c0-12 12-20 24-16 6-12 24-12 30 0 12-4 24 4 24 16h-78z" fill="#FFFDF8"/>
+    <path d="M320 240c0-14 14-24 28-20 8-14 30-14 38 0 14-4 28 6 28 20h-94z" fill="#FFFDF8"/>
+    <circle cx="440" cy="48" r="10" fill="#FFFDF8"/>
+    <circle cx="710" cy="220" r="14" fill="#FFFDF8"/>
   </svg>`;
 }
 
-/* ==========================================================================
-   DESIGN-WATERCOLOR-SCROLL STRUCTURAL PRIMITIVES
-   ========================================================================== */
-function sealHtml(hanzi, title = '', variant = '', size = '') {
-  const cls = ['seal', variant, size].filter(Boolean).join(' ');
-  return `<span class="${cls}" title="${esc(title)}" aria-label="${esc(title || hanzi)}">${hanzi}</span>`;
-}
-
-function bambooRuler(label, current, total, unitLabel = '') {
-  const pct = total > 0 ? Math.min(100, Math.round((current / total) * 100)) : 0;
-  const ticks = Array.from({ length: 21 }, () => '<span></span>').join('');
-  return `<div class="bamboo-ruler">
-    <div class="bamboo-ruler-head">
-      <span class="mono-cap">${esc(label)}</span>
-      <span class="mono-cap tabular-nums" style="color:var(--ink)">${current} / ${total}${unitLabel ? ' ' + esc(unitLabel) : ''} (${pct}%)</span>
-    </div>
-    <div class="bamboo-ruler-track" role="progressbar" aria-valuenow="${current}" aria-valuemin="0" aria-valuemax="${total}">
-      <div class="bamboo-ruler-fill" style="width:${pct}%"></div>
-      <div class="bamboo-ruler-ticks">${ticks}</div>
-    </div>
-  </div>`;
-}
-
-function pagodaDivider(hanzi = '學', tip = 'Học tập') {
-  return `<div class="pagoda-divider" aria-hidden="true">
-    <svg viewBox="0 0 300 14" preserveAspectRatio="none" fill="none">
-      <path d="M0 10H240L256 4H300" stroke="currentColor" stroke-width="1"/>
-    </svg>
-    ${sealHtml(hanzi, tip, 'seal-outline', 'seal-sm')}
-    <svg viewBox="0 0 300 14" preserveAspectRatio="none" fill="none">
-      <path d="M0 4H44L60 10H300" stroke="currentColor" stroke-width="1"/>
-    </svg>
-  </div>`;
-}
-
-function engravedFooterSvg() {
-  return `<svg aria-hidden="true" viewBox="0 0 1160 54" fill="none" preserveAspectRatio="none" style="width:100%;height:42px;display:block;color:var(--paper-edge);margin-bottom:10px">
-    <path d="M0 46 Q110 14 220 34 T460 22 T710 34 T940 16 T1160 40" stroke="currentColor" stroke-width="1"/>
-    <path d="M30 49 Q135 24 245 40 T485 30 T735 40 T965 25 T1145 45" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.75"/>
-    <path d="M0 51 H1160" stroke="var(--indigo)" stroke-opacity="0.28" stroke-width="1.4"/>
-  </svg>`;
-}
-
-/* ==========================================================================
-   ZERO-EMOJI RADICAL INK PICTOGRAMS
-   Replaces jarring OS emojis in 214 Radicals with hand-drawn mineral-pigment
-   ink illustrations for core radicals, and a calligraphic seal emblem for others!
-   ========================================================================== */
-function radicalPictogram(radicalId, fallbackGlyph = '') {
-  const scenes = {
-    9:  '<circle cx="48" cy="24" r="13" fill="var(--lotus)" fill-opacity="0.55" stroke="var(--ink)" stroke-width="2.2"/><path d="M35 42C39 36 57 36 61 42L68 62L60 66L55 54L58 84H49L48 64L47 84H38L41 54L36 66L28 62Z" fill="var(--indigo)" fill-opacity="0.28" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>',
-    30: '<path d="M16 46Q48 18 80 46Q48 80 16 46Z" fill="var(--cinnabar)" fill-opacity="0.26" stroke="var(--ink)" stroke-width="2.2"/><path d="M24 46Q48 40 72 46Q48 58 24 46Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>',
-    31: '<rect x="18" y="18" width="60" height="60" fill="var(--ochre)" fill-opacity="0.18" stroke="var(--ink)" stroke-width="2.4"/><rect x="30" y="30" width="36" height="36" fill="none" stroke="var(--indigo)" stroke-width="1.5" stroke-dasharray="4 3"/>',
-    32: '<path d="M14 74H82M48 22V74M28 48H68" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><path d="M20 74Q34 60 48 66Q62 60 76 74Z" fill="var(--ochre)" fill-opacity="0.45"/>',
-    38: '<circle cx="48" cy="26" r="12" fill="var(--lotus)" fill-opacity="0.55" stroke="var(--ink)" stroke-width="2.1"/><path d="M40 16C43 9 53 9 56 16" stroke="var(--ink)" stroke-width="2" fill="none"/><path d="M32 78L40 42H56L64 78Z" fill="var(--cinnabar)" fill-opacity="0.25" stroke="var(--ink)" stroke-width="2.1" stroke-linejoin="round"/>',
-    39: '<circle cx="48" cy="28" r="13" fill="var(--lotus)" fill-opacity="0.45" stroke="var(--ink)" stroke-width="2.1"/><path d="M32 50H64M48 41V78Q48 84 40 82" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>',
-    40: '<path d="M14 44L48 16L82 44" stroke="var(--cinnabar)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 44V78H72V44" fill="var(--ochre)" fill-opacity="0.22" stroke="var(--ink)" stroke-width="2.1"/><rect x="41" y="54" width="14" height="24" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/>',
-    46: '<path d="M10 78L34 32L48 54L64 18L86 78Z" fill="var(--willow)" fill-opacity="0.34" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M56 36L64 18L72 36L64 31Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/>',
-    61: '<path d="M48 78C18 58 14 32 30 22C40 16 48 27 48 33C48 27 56 16 66 22C82 32 78 58 48 78Z" fill="var(--cinnabar)" fill-opacity="0.32" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>',
-    64: '<path d="M32 78V44C32 38 38 38 38 44V32C38 26 44 26 44 32V28C44 22 50 22 50 28V32C50 26 56 26 56 32V44C56 38 64 40 64 48V64C64 74 56 78 48 78Z" fill="var(--ochre)" fill-opacity="0.35" stroke="var(--ink)" stroke-width="2.1" stroke-linejoin="round"/>',
-    72: '<circle cx="48" cy="48" r="22" fill="var(--ochre)" fill-opacity="0.58" stroke="var(--ink)" stroke-width="2.2"/><path d="M48 12V20M48 76V84M12 48H20M76 48H84M22 22L28 28M68 68L74 74M74 22L68 28M28 68L22 74" stroke="var(--cinnabar)" stroke-width="2" stroke-linecap="round"/>',
-    74: '<path d="M62 16A32 32 0 1 0 80 68A25 25 0 0 1 62 16Z" fill="var(--ochre)" fill-opacity="0.52" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>',
-    75: '<path d="M43 84L45 48H51L53 84Z" fill="var(--ochre)" fill-opacity="0.55" stroke="var(--ink)" stroke-width="2"/><path d="M48 14C30 16 20 32 24 48C28 60 68 60 72 48C76 32 66 16 48 14Z" fill="var(--willow)" fill-opacity="0.45" stroke="var(--ink)" stroke-width="2.2"/>',
-    85: '<path d="M48 12C40 28 22 44 22 60A26 26 0 0 0 74 60C74 44 56 28 48 12Z" fill="var(--indigo)" fill-opacity="0.32" stroke="var(--ink)" stroke-width="2.2"/><path d="M34 56Q35 46 43 38" stroke="var(--paper)" stroke-width="2.5" stroke-linecap="round"/>',
-    86: '<path d="M48 12C58 28 74 40 70 62C68 74 58 82 48 82C36 82 26 72 26 58C26 42 38 30 48 12Z" fill="var(--cinnabar)" fill-opacity="0.38" stroke="var(--ink)" stroke-width="2.2"/><path d="M48 44C54 54 56 66 48 74C40 66 42 54 48 44Z" fill="var(--ochre)" fill-opacity="0.72"/>',
-    109:'<path d="M10 48Q48 16 86 48Q48 80 10 48Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/><circle cx="48" cy="48" r="14" fill="var(--indigo)" fill-opacity="0.38" stroke="var(--ink)" stroke-width="2"/><circle cx="48" cy="48" r="6" fill="var(--ink)"/>',
-    118:'<path d="M36 16V80M60 16V80M32 36H40M32 58H40M56 32H64M56 54H64" stroke="var(--willow)" stroke-width="3.2" stroke-linecap="round"/><path d="M36 30L20 20M60 28L76 18M60 48L78 42" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>',
-    130:'<path d="M28 20H68V76H28Z" fill="var(--lotus)" fill-opacity="0.38" stroke="var(--ink)" stroke-width="2.2"/><path d="M30 40H66M30 58H66" stroke="var(--cinnabar)" stroke-width="1.8"/>',
-    140:'<path d="M48 46V80M18 80Q48 72 78 80" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><path d="M46 54Q46 24 18 28Q18 54 46 54ZM50 46Q50 18 78 22Q78 48 50 46Z" fill="var(--willow)" fill-opacity="0.48" stroke="var(--ink)" stroke-width="2"/>',
-    149:'<path d="M18 20H78V62H44L26 78V62H18Z" fill="var(--mist)" fill-opacity="0.35" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M30 35H66M30 48H54" stroke="var(--indigo)" stroke-width="2.2" stroke-linecap="round"/>',
-    162:'<path d="M18 74C30 70 40 54 52 50C64 46 72 34 78 22" stroke="var(--indigo)" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round"/><circle cx="78" cy="22" r="5" fill="var(--cinnabar)"/>',
-    167:'<path d="M22 68L32 34H64L74 68Z" fill="var(--ochre)" fill-opacity="0.5" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M36 48H60" stroke="var(--ink)" stroke-width="1.8"/>',
-    184:'<path d="M20 48H76C74 68 62 76 48 76C34 76 22 68 20 48Z" fill="var(--willow)" fill-opacity="0.32" stroke="var(--ink)" stroke-width="2.2"/><path d="M34 38Q32 28 38 22M48 36Q46 26 52 20M62 38Q60 28 66 22" stroke="var(--ink-soft)" stroke-width="1.8" stroke-linecap="round"/>',
-    187:'<path d="M26 76V46C26 32 38 22 52 22L66 16L64 28L76 40L64 46V76" fill="var(--ochre)" fill-opacity="0.32" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="58" cy="31" r="2.2" fill="var(--ink)"/>'
+/* Hand-drawn compact radical pictograms */
+function radicalPictogram(radId, glyph) {
+  const pics = {
+    9:   '<circle cx="24" cy="11" r="4.5" fill="#FFE066"/><path d="M24 17v13M24 22l-8 14M24 22l8 14"/>',
+    30:  '<rect x="11" y="13" width="26" height="22" rx="6" fill="#FFE1DC"/>',
+    31:  '<rect x="8" y="8" width="32" height="32" rx="5" fill="#FFF5C2"/><rect x="16" y="16" width="16" height="16" rx="3" fill="#FFFDF8"/>',
+    38:  '<circle cx="24" cy="12" r="5" fill="#FFB58A"/><path d="M16 37c2-11 6-17 8-17s6 6 8 17M13 24h22"/>',
+    61:  '<path d="M24 38C13 30 9 23 11 16c2-5 9-6 13 0 4-6 11-5 13 0 2 7-2 14-13 22z" fill="#EF5B4C"/>',
+    64:  '<path d="M16 39V22m5 17V14m5 25V12m5 27V16m5 23V24" stroke-linecap="round"/><rect x="14" y="27" width="22" height="12" rx="5" fill="#FFE066"/>',
+    72:  '<circle cx="24" cy="24" r="11" fill="#FFE066"/><path d="M24 6v4M24 38v4M6 24h4M38 24h4"/>',
+    74:  '<path d="M31 11a14 14 0 1 0 0 26 11 11 0 1 1 0-26z" fill="#FFE066"/>',
+    75:  '<path d="M24 41V24" stroke-width="3.5"/><circle cx="24" cy="18" r="11" fill="#7ED39B"/>',
+    85:  '<path d="M24 9c7 11 12 17 12 22a12 12 0 1 1-24 0c0-5 5-11 12-22z" fill="#79C7E3"/>',
+    86:  '<path d="M24 8c5 8 11 12 11 20a11 11 0 1 1-22 0c0-5 3-10 6-13 .5 3 2 5 4 5-1-4-1-8 1-12z" fill="#EF5B4C"/>',
+    140: '<path d="M16 38c0-10-2-18-7-22 7 1 11 7 11 15M32 38c0-10 2-18 7-22-7 1-11 7-11 15M24 38V14" stroke="#2E9456"/>',
+    149: '<path d="M9 12h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H20l-9 6v-6H9a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" fill="#DCF3FB"/>'
   };
-
-  if (scenes[radicalId]) {
-    return `<svg viewBox="0 0 96 96" width="84" height="84" fill="none" aria-hidden="true" style="display:block"><g style="filter:url(#hand-wobble)">${scenes[radicalId]}</g></svg>`;
+  if (pics[radId]) {
+    return `<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="#231F20" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${pics[radId]}</svg>`;
   }
-
-  /* Calligraphic specimen stamp for all other Kangxi radicals (100% authentic, zero OS emojis!) */
-  const glyph = fallbackGlyph || (typeof BOS !== 'undefined' && BOS[radicalId - 1] ? BOS[radicalId - 1][0][0] : '字');
-  return `<svg viewBox="0 0 96 96" width="84" height="84" fill="none" aria-hidden="true" style="display:block">
-    <rect x="10" y="10" width="76" height="76" fill="var(--paper)" stroke="var(--paper-edge)" stroke-width="1.4"/>
-    <line x1="48" y1="10" x2="48" y2="86" stroke="var(--paper-edge)" stroke-width="0.9" stroke-dasharray="3 3"/>
-    <line x1="10" y1="48" x2="86" y2="48" stroke="var(--paper-edge)" stroke-width="0.9" stroke-dasharray="3 3"/>
-    <text x="48" y="61" text-anchor="middle" font-family="var(--font-zh)" font-size="42" fill="var(--ink)">${esc(glyph)}</text>
-    ${radicalId ? `<text x="78" y="23" text-anchor="end" font-family="var(--font-mono)" font-size="9" fill="var(--cinnabar)">#${radicalId}</text>` : ''}
-  </svg>`;
+  return `<span class="zh" style="font-size:1.9rem">${esc(glyph || '字')}</span>`;
 }

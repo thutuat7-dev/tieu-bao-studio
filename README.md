@@ -1,79 +1,38 @@
-# Tiểu Bao Studio · Sổ Học Tiếng Trung 90 Ngày (HSK 3.0)
+# Tiểu Bao & Tiểu Trà · Học Tiếng Trung Siêu Mượt (90 Ngày HSK 3.0)
 
-Nền tảng tự học tiếng Trung từ con số 0 đến **HSK 3 (NEW HSK 3.0)** trong 90 ngày, thiết kế theo ngôn ngữ thị giác **Sổ Hành Trình Màu Nước trên Giấy Dó** (*Giấy Dó `#F2ECDF`* ban ngày & *Đêm Trăng `#1E2229`* ban đêm), kết hợp linh vật gấu trúc bánh bao **Tiểu Bao (小包)** đồng hành xuyên suốt.
+Nền tảng tự học tiếng Trung từ con số 0 đến **HSK 3 (NEW HSK 3.0)** theo phong cách **Comic Pop Nhật – Hoa vui nhộn** (đường nét mực đậm, thẻ bấm nảy tactile, sắc màu rực rỡ, chế độ **Ngày Nắng** & **Đêm Đèn Lồng**) và trải nghiệm **“Học đến đâu, bày ra đến đó”** hoàn toàn không cần cuộn trang rườm rà.
 
----
-
-## Điểm nổi bật
-
-- **Lộ trình 90 ngày hoàn chỉnh (1.000 từ vựng HSK 1–3)**:
-  - Ngày 1: Nhập môn Pinyin (thanh mẫu, vận mẫu, 4 thanh điệu, biến điệu & phòng luyện nghe).
-  - Ngày 2–73: 72 bài học cốt lõi HSK 1–3 với **Thẻ lật 3D (Postcard Flashcard)** (hỗ trợ phím `Space`, `←`, `→`) và **Sổ từ vựng kẻ ngang**.
-  - Ngày 74–84: 11 chủ đề luyện tổng hợp phản xạ.
-  - Ngày 85–90: 3 đề thi thử mô phỏng & chữa lỗi chuyên sâu.
-- **Luyện viết Thư pháp Ô Mễ Tự (`米字格`)**: Tích hợp `HanziWriter` với lưới kẻ đỏ truyền thống, mô phỏng thứ tự nét, chế độ tập viết theo nét và màu mực tự thích ứng giữa Giấy Dó & Đêm Trăng.
-- **214 Bộ thủ Khang Hy & Bàn giải phẫu chữ Hán tương tác**:
-  - Tách cấu trúc chữ Hán với **tô màu nét theo từng thành phần** (Xanh Chàm `--indigo` & Đỏ Son `--cinnabar`).
-  - Tra cứu tức thì họ chữ gợi âm (ví dụ `清 · 情 · 请 · 晴 · 睛`) và làm trắc nghiệm bộ thủ.
-- **Sách Ngữ pháp Trực quan & Đấu trường Luyện tập**:
-  - Sân khấu hội thoại + khối công thức ngữ pháp mã hóa màu.
-  - 12 câu tự luyện (cơ bản & mở rộng), **Nối cặp chữ Hán – Nghĩa**, **Ghép mảnh chữ Hán**, sắp xếp trật tự câu, kiểm tra cuối bài với phản hồi biểu cảm từ Tiểu Bao.
-- **Tương thích 100% dữ liệu & hoạt động Ngoại tuyến (Offline-first)**:
-  - Giữ nguyên cấu trúc lưu trữ `tieubao.v5.*` + tự động đọc dữ liệu cũ v3/v4 + Xuất/Nhập tiến độ `.json`.
-  - Giữ đầy đủ 43 liên kết slide PowerPoint, 3 PDF ngữ pháp NEW HSK và trình xuất bài học hằng ngày (`.html`).
-  - Hỗ trợ biên dịch thành **một tệp HTML duy nhất** (`dist/Hanzi-ban-be.html`) mở trực tiếp không cần máy chủ.
+- **Trang học trực tiếp**: https://thutuat7-dev.github.io/tieu-bao-studio/
+- **Bản chạy ngoại tuyến 1 tệp**: [`dist/Hanzi-ban-be.html`](dist/Hanzi-ban-be.html)
 
 ---
 
-## Cách sử dụng
+## Tính năng thông minh & nổi bật
 
-### 1. Mở ngay không cần cài đặt (Offline 1 tệp)
-Mở trực tiếp tệp [`dist/Hanzi-ban-be.html`](dist/Hanzi-ban-be.html) bằng bất kỳ trình duyệt hiện đại nào (Chrome, Safari, Edge, Firefox).
+1. **Luồng học mượt 1 chạm (“Học đến đâu bày ra đến đó”)**:
+   - Bấm 1 nút duy nhất **Bắt đầu học mượt** → hệ thống tự động dẫn từng thẻ một ở giữa màn hình (hỗ trợ phím `Space` / `Enter`), đan xen thông minh giữa khám phá từ mới và mini-game ngay sau mỗi 3–4 từ.
+   - **Tự động phục thù từ sai (Adaptive Retry)**: Nếu bạn nhầm bất kỳ từ nào trong buổi học, Tiểu Bao sẽ tự chèn thẻ ôn lại ở cuối buổi trước khi ăn mừng.
+   - **Tô màu 4 thanh điệu tự động**: Mọi Pinyin đều được mã hóa màu theo 4 thanh (Thanh 1 đỏ · Thanh 2 cam · Thanh 3 xanh lá · Thanh 4 xanh dương).
+2. **Sân chơi thông minh (4 Mini-App tương tác)**:
+   - **Ôn Thông Minh (Smart SRS)**: Tự ưu tiên lọc từ hay quên và từ độ thuộc thấp.
+   - **Hấp Bánh Bao 60 Giây**: Đấu trường ghép cặp tính giờ, chuỗi Combo `x2, x3`, lưu kỷ lục cá nhân.
+   - **Tàu Lượn Thanh Điệu**: Nghe âm và chọn đường cong cao độ SVG của thanh 1–2–3–4.
+   - **Xưởng Hanzi Lego**: Lắp ghép mảnh bộ thủ gợi nghĩa + gợi âm thành chữ Hán chuẩn từ dữ liệu Unihan.
+3. **Chat Cùng Tiểu Bao & Ô Mễ Tự (`米字格`)**:
+   - Luyện hội thoại dạng khung tin nhắn comic + ghép câu trả lời.
+   - Luyện viết nét bút lông trực tiếp bằng chuột/tay ngay trong bài học.
+4. **214 Bộ thủ Khang Hy, Mạng lưới Họ Chữ & Kho 43 Slide PPTX**:
+   - Giải phẫu màu nét chữ Hán + sơ đồ bong bóng họ chữ cùng âm (ví dụ `青` → `清 情 请 晴 睛`).
+   - Giữ trọn 1.000 từ HSK 1–3, 43 bộ Slide PowerPoint, 3 PDF ngữ pháp, xuất bài học `.html` và sao lưu `.json` tương thích 100% khóa `tieubao.v5.*`.
 
-### 2. Chạy bản mã nguồn phát triển (Local)
+---
+
+## Chạy & Đóng gói lại
+
 ```bash
+# Chạy cục bộ
 python3 -m http.server 8080
-```
-Sau đó truy cập `http://localhost:8080`.
 
-### 3. Đóng gói lại bản Offline 1 tệp
-Sau khi chỉnh sửa CSS/JS/HTML hoặc tài nguyên, chạy trình đóng gói Python (không cần cài thêm thư viện ngoài):
-```bash
+# Đóng gói bản ngoại tuyến 1 tệp -> dist/Hanzi-ban-be.html
 python3 build.py
 ```
-Tệp hoàn chỉnh sẽ được xuất ra tại `dist/Hanzi-ban-be.html`.
-
----
-
-## Cấu trúc dự án
-
-```text
-tieu-bao-studio/
-├── index.html              # Khung giao diện ngữ nghĩa + bộ lọc SVG giấy dó & triện son
-├── build.py                # Trình đóng gói không phụ thuộc (xuất dist/Hanzi-ban-be.html)
-├── css/
-│   ├── tokens.css          # 12 sắc tố khoáng chất, hệ chữ & chế độ Đêm Trăng
-│   ├── base.css            # Nền giấy dó, khung mực InkFrame, triện son, thước tre
-│   ├── workspace.css       # Bố cục học hằng ngày, thẻ lật 3D, Ô Mễ Tự, đấu trường
-│   └── atlas-pages.css     # Bàn giải phẫu 214 bộ thủ, lộ trình 90 ngày, ôn tập, hồ sơ
-├── js/
-│   ├── ink-art.js          # Biểu tượng mực vẽ tay, 8 tư thế Tiểu Bao, tranh nét bộ thủ
-│   ├── storage.js          # Quản lý LocalStorage, sao lưu JSON, âm thanh & chủ đề
-│   ├── writing.js          # Xưởng luyện viết Ô Mễ Tự (HanziWriter)
-│   ├── atlas.js            # 214 bộ thủ Khang Hy & giải phẫu cấu trúc chữ Hán
-│   ├── exercises.js        # 12 câu luyện tập, nối cặp, ghép mảnh chữ, luyện Pinyin
-│   └── app.js              # Điều khiển luồng học, định tuyến trang & xuất giáo án HTML
-├── data/                   # Dữ liệu bài học 90 ngày, 214 bộ thủ, nét chữ, âm thanh Pinyin
-├── vendor/                 # hanzi-writer.min.js
-├── assets/
-│   ├── art/                # Minh họa màu nước trong suốt (.webp)
-│   └── fonts/              # Phông chữ dự phòng ngoại tuyến (nunito.ttf)
-├── dist/
-│   └── Hanzi-ban-be.html   # Bản phát hành ngoại tuyến 1 tệp duy nhất
-└── LICENSES.txt            # Ghi nhận bản quyền dữ liệu & mã nguồn mở
-```
-
----
-
-## Bản quyền dữ liệu
-Xem chi tiết giấy phép của Unicode Unihan, Make Me a Hanzi, HanziWriter và dữ liệu học liệu trong tệp [`LICENSES.txt`](LICENSES.txt).

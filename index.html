@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tiểu Bao · Sổ học tiếng Trung 90 ngày (HSK 3.0)</title>
-<meta name="description" content="Nền tảng tự học tiếng Trung từ con số 0 đến HSK 3 trong 90 ngày — Pinyin, 214 bộ thủ, giải phẫu chữ Hán, luyện viết Ô Mễ Tự và ôn tập ngắt quãng.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='2' y='2' width='32' height='32' rx='2' fill='%23B0392B'/%3E%3Crect x='5' y='5' width='26' height='26' rx='1' fill='none' stroke='%23F7F2E7' stroke-opacity='0.6'/%3E%3Ctext x='18' y='24' text-anchor='middle' font-family='serif' font-size='18' font-weight='700' fill='%23F7F2E7'%3E%E5%8C%85%3C/text%3E%3C/svg%3E">
+<title>Tiểu Bao · Học Tiếng Trung Siêu Mượt (90 Ngày HSK 3.0)</title>
+<meta name="description" content="Học tiếng Trung từ con số 0 đến HSK 3 thật vui và mượt mà cùng Tiểu Bao & Tiểu Trà — học đến đâu bày ra đến đó, 214 bộ thủ, tàu lượn thanh điệu, Hanzi Lego và Ô Mễ Tự.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='16' fill='%23EF5B4C' stroke='%23231F20' stroke-width='2.5'/%3E%3Ctext x='18' y='24' text-anchor='middle' font-family='sans-serif' font-size='17' font-weight='800' fill='%23FFFDF8'%3E%E5%8C%85%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Big+Shoulders+Display:wght@800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;700&family=Noto+Serif+TC:wght@600;700&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+SC:wght@500;700;900&family=Noto+Serif+SC:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/workspace.css">
@@ -16,40 +16,11 @@
 </head>
 <body>
 
-<!-- Shared SVG filters for dó paper, ink-bleed edges, chipped stone seals & hand-drawn wobble -->
-<svg aria-hidden="true" class="svg-defs-hidden" focusable="false">
-  <defs>
-    <filter id="ink-bleed" x="-6%" y="-6%" width="112%" height="112%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="seal-chipped" x="-10%" y="-10%" width="120%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="3" seed="19" result="stoneNoise"/>
-      <feDisplacementMap in="SourceGraphic" in2="stoneNoise" scale="1.9" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="hand-wobble" x="-6%" y="-6%" width="112%" height="112%">
-      <feTurbulence type="turbulence" baseFrequency="0.045" numOctaves="2" seed="11" result="wobble"/>
-      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="0.95" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="do-paper-grain">
-      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="4" stitchTiles="stitch" result="fineGrain"/>
-      <feColorMatrix type="saturate" values="0" in="fineGrain"/>
-    </filter>
-    <filter id="do-paper-fibers">
-      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.24" numOctaves="2" seed="3" stitchTiles="stitch" result="fibers"/>
-      <feColorMatrix type="saturate" values="0" in="fibers"/>
-    </filter>
-  </defs>
-</svg>
-
-<div class="paper-grain" aria-hidden="true"><svg preserveAspectRatio="none"><rect width="100%" height="100%" filter="url(#do-paper-grain)"/></svg></div>
-<div class="paper-fibers" aria-hidden="true"><svg preserveAspectRatio="none"><rect width="100%" height="100%" filter="url(#do-paper-fibers)"/></svg></div>
-
 <div class="app-shell">
-  <!-- Top Sketchbook Navigation Strip -->
+  <!-- Joyful Bumpy-Style Top Bar (Clean 4 Tabs + XP + SFX + Theme + Profile) -->
   <header class="site-header">
     <nav class="nav-inner" aria-label="Điều hướng chính">
-      <button type="button" class="brand-btn" onclick="go(resume())" title="Về bài học đang dang dở">
+      <button type="button" class="brand-btn" onclick="go(resume())" title="Về bài học hiện tại">
         <span id="brandMark" class="brand-mark"></span>
         <span class="brand-title">
           <span class="brand-name">Tiểu Bao</span>
@@ -60,76 +31,40 @@
       <div id="nav" class="nav-links"></div>
 
       <div class="nav-actions">
-        <button type="button" id="themeBtn" class="theme-toggle" onclick="toggleTheme()" aria-label="Chuyển chế độ sáng tối"></button>
+        <span id="navXp" class="xp-pill" title="Điểm bánh bao XP"></span>
+        <button type="button" id="sfxBtn" class="icon-btn" onclick="toggleSfx()" aria-label="Bật tắt âm hiệu ứng"></button>
+        <button type="button" id="themeBtn" class="icon-btn" onclick="toggleTheme()" aria-label="Đổi chế độ sáng tối"></button>
         <button type="button" id="profile" class="profile-btn" onclick="pop('me')" aria-label="Hồ sơ học viên"></button>
       </div>
     </nav>
   </header>
 
-  <!-- Primary Daily Learning Workspace -->
-  <main id="lessonMain" class="main-container">
-    <section class="lesson-hero" aria-label="Tiêu đề bài học hôm nay">
-      <div id="heroGhostNum" class="hero-ghost-num" aria-hidden="true">01</div>
+  <!-- Primary Zero-Scroll Learning Launchpad & Guided Interactive Stage -->
+  <main id="lessonMain" class="main-container"></main>
 
-      <div class="hero-left">
-        <div id="date" class="day-nav-strip"></div>
-        <h1 id="title" class="lesson-title"></h1>
-        <div id="sub" class="lesson-meta-line"></div>
-      </div>
-
-      <div class="hero-right">
-        <button type="button" id="heroSunBtn" class="hero-sun-btn" onclick="toggleTheme()" title="Bấm đổi Giấy Dó / Đêm Trăng"></button>
-        <img src="assets/art/mountains-hero.webp" alt="" class="watercolor-img hero-mountains-bg" aria-hidden="true">
-        <div class="hero-mascot-wrap">
-          <div class="hero-whisper">
-            <span id="heroWhisper" class="hand-note"></span>
-          </div>
-          <img src="assets/art/tieubao-hero.webp" alt="Tiểu Bao đọc cuộn thư bên xửng bánh bao và chén trà" class="watercolor-mascot hero-mascot-img">
-        </div>
-      </div>
-    </section>
-
-    <div id="layout" class="workspace-grid">
-      <aside class="study-rail" aria-label="Các bước học hôm nay">
-        <div>
-          <div class="rail-section-title">
-            <span class="mono-cap">Lịch trình buổi học</span>
-            <span class="seal seal-outline seal-sm" title="Học từng bước">學</span>
-          </div>
-          <div id="side" class="step-list"></div>
-          <div id="ticks"></div>
-        </div>
-      </aside>
-
-      <article id="desk" class="study-desk"></article>
-    </div>
-  </main>
-
-  <!-- Full-Page Views (Radicals Atlas, 90-Day Journey, Review, Timetable, Library, Profile, Slide Viewer) -->
+  <!-- Full-Page Views (Smart Playground, 90-Day Map, Radicals & Library, Profile) -->
   <section id="pageView" class="page-shell" hidden role="main" aria-labelledby="pageTitle">
     <div id="pageBanner" class="page-banner"></div>
     <div id="pageBody"></div>
   </section>
 
-  <!-- Engraved Topography Footer -->
   <footer class="site-footer">
-    <div id="footerArt"></div>
     <div class="footer-inner">
-      <div class="row" style="gap:10px">
-        <span class="seal seal-outline seal-sm" title="Tiểu Bao">包</span>
-        <span class="mono-cap">TIỂU BAO THƯ QUÁN · TỰ HỌC TIẾNG TRUNG HSK 3.0</span>
+      <div class="row" style="gap:8px">
+        <span class="sticker-pill is-coral">包 Tiểu Bao & Tiểu Trà</span>
+        <span class="muted">Tự học tiếng Trung 90 ngày · HSK 3.0</span>
       </div>
       <div class="row" style="gap:14px">
-        <a href="#lo-trinh" class="mono-cap" style="text-decoration:none">Lộ trình 90 ngày</a>
-        <a href="#bo-thu" class="mono-cap" style="text-decoration:none">214 Bộ thủ</a>
-        <a href="#tai-lieu" class="mono-cap" style="text-decoration:none">Kho tài liệu & Giấy phép</a>
-        <a href="#ho-so" class="mono-cap" style="text-decoration:none">Sao lưu JSON</a>
+        <a href="#san-choi">Sân chơi</a>
+        <a href="#lo-trinh">Bản đồ 90 ngày</a>
+        <a href="#bo-thu">Bộ thủ & 43 Slide</a>
+        <a href="#ho-so">Sao lưu JSON</a>
       </div>
     </div>
   </footer>
 </div>
 
-<div id="toast" role="status" aria-live="polite"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <template id="license">The MIT License (MIT)
 
@@ -1256,7 +1191,8 @@ Public License instead of this License.  But first, please read
 <script src="js/storage.js"></script>
 <script src="js/writing.js"></script>
 <script src="js/atlas.js"></script>
-<script src="js/exercises.js"></script>
+<script src="js/flow.js"></script>
+<script src="js/games.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
