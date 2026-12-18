@@ -1,0 +1,91 @@
+/* ==========================================================================
+   TIỂU BAO · SỔ HỌC TIẾNG TRUNG 90 NGÀY
+   Design Tokens — "Sổ Hành Trình Màu Nước trên Giấy Dó"
+   Strictly 12 mineral pigment tokens + Đêm Trăng dark mode.
+   NO #000000, NO #FFFFFF, NO linear gradients, NO glassmorphism.
+   ========================================================================== */
+
+:root {
+  /* Light mode — Giấy dó (warm fibrous handmade paper) */
+  --paper: #F2ECDF;
+  --paper-deep: #E7DECB;
+  --paper-edge: #D6CBB3;
+  --paper-card: #EFE8D9;
+  --ink: #2A2724;
+  --ink-soft: #5E574E;
+  --ink-faint: #8A8174;
+
+  /* Mineral accent pigments (15–20% max visual surface) */
+  --indigo: #2F4B7C;      /* Chàm — links, focus, semantic/primary accent */
+  --indigo-wash: rgba(47, 75, 124, 0.10);
+  --cinnabar: #B0392B;    /* Son triện — seals, phonetic/active accent, milestones */
+  --cinnabar-wash: rgba(176, 57, 43, 0.10);
+  --willow: #7E8F5E;      /* Lục liễu — completed ticks, mastered states */
+  --willow-wash: rgba(126, 143, 94, 0.13);
+  --lotus: #E2A9A1;       /* Hồng sen — text selection, soft blossom highlights */
+  --lotus-wash: rgba(226, 169, 161, 0.22);
+  --ochre: #D9B566;       /* Vàng đất — sun, bamboo ruler, dashed footpath */
+  --ochre-wash: rgba(217, 181, 102, 0.18);
+  --mist: #AFBCCB;        /* Xanh sương — distant mountains, subtle tint */
+  --persimmon: #C9643B;   /* Cam hồng (thị) — rare architectural portal accents */
+  --seal-ink: #F2ECDF;
+
+  /* Typography */
+  --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-ghost: 'Big Shoulders Display', Impact, sans-serif;
+  --font-body: 'Be Vietnam Pro', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-hand: 'Patrick Hand', 'Dancing Script', cursive;
+  --font-zh: 'Noto Serif SC', 'Kaiti SC', 'STKaiti', 'Songti SC', 'PingFang SC', 'Microsoft YaHei', serif;
+  --font-zh-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-seal: 'Noto Serif TC', 'Noto Serif SC', serif;
+
+  /* Spacing & Layout */
+  --max-w: 1220px;
+  --nav-h: 58px;
+  --radius: 2px;
+  --radius-sm: 1px;
+  --shadow-paper: 2px 3px 0 var(--paper-edge);
+  --shadow-paper-lg: 4px 5px 0 var(--paper-edge);
+
+  /* Motion Choreography */
+  --ease-ink: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-seal: 220ms;
+  --dur-stamp: 300ms;
+  --dur-flip: 400ms;
+  --dur-page: 360ms;
+  --dur-path: 1400ms;
+}
+
+/* Dark mode — "Đêm trăng" (Moonlit ink study night) */
+[data-theme='moonlit'] {
+  --paper: #1E2229;
+  --paper-deep: #262C36;
+  --paper-edge: #3B4454;
+  --paper-card: #222730;
+  --ink: #E9E2D3;
+  --ink-soft: #B5ADA0;
+  --ink-faint: #847E74;
+
+  --indigo: #698BC4;
+  --indigo-wash: rgba(105, 139, 196, 0.16);
+  --cinnabar: #DF6B5C;
+  --cinnabar-wash: rgba(223, 107, 92, 0.15);
+  --willow: #A6B884;
+  --willow-wash: rgba(166, 184, 132, 0.16);
+  --lotus: #ECC2BC;
+  --lotus-wash: rgba(236, 194, 188, 0.18);
+  --ochre: #E6CB88;
+  --ochre-wash: rgba(230, 203, 136, 0.15);
+  --mist: #C4D1DE;
+  --persimmon: #E28B66;
+  --seal-ink: #1E2229;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('../assets/fonts/nunito.ttf') format('truetype');
+  font-weight: 400 800;
+  font-display: swap;
+}

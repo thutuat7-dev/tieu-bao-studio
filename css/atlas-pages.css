@@ -1,0 +1,500 @@
+/* ==========================================================================
+   FULL-PAGE VIEWS:
+   1. 214 Radicals & Interactive Hanzi Anatomy Workbench (#bo-thu)
+   2. 90-Day Cultural Journey Scroll (#lo-trinh)
+   3. Spaced Repetition & Review Studio (#on-tap)
+   4. HSK 3.0 Curriculum Archive & Library (#giao-an, #tai-lieu)
+   5. Learner Profile & Slide Viewer (#ho-so, #bai-doc)
+   ========================================================================== */
+
+.page-shell {
+  max-width: var(--max-w);
+  width: 100%;
+  margin: 0 auto;
+  padding: 26px 28px 64px;
+  flex: 1;
+  animation: deskFade var(--dur-page) var(--ease-ink);
+}
+
+.page-banner {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--paper-edge);
+  flex-wrap: wrap;
+}
+.page-banner h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.1vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.page-banner-art {
+  max-height: 112px;
+  width: auto;
+  opacity: 0.92;
+}
+
+/* ==========================================================================
+   1. 214 RADICALS & INTERACTIVE HANZI ANATOMY WORKBENCH
+   ========================================================================== */
+.atlas-grid {
+  display: grid;
+  grid-template-columns: 316px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.atlas-sidebar {
+  position: sticky;
+  top: calc(var(--nav-h) + 20px);
+  border: 1px solid var(--paper-edge);
+  background: var(--paper-card);
+  box-shadow: var(--shadow-paper);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--nav-h) - 44px);
+}
+.atlas-search-head {
+  padding: 14px;
+  border-bottom: 1px solid var(--paper-edge);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.atlas-search-head input {
+  width: 100%;
+}
+.atlas-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.atlas-filters select {
+  font-size: 0.84rem;
+  padding: 6px 8px;
+}
+.atlas-list {
+  overflow-y: auto;
+  flex: 1;
+}
+.radical-row-btn {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--paper-edge);
+  border-radius: 0;
+  padding: 10px 14px;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 12px;
+  background: transparent;
+  box-shadow: none;
+}
+.radical-row-btn:hover:not(:disabled) {
+  background: var(--paper-deep);
+  transform: none;
+  box-shadow: none;
+}
+.radical-row-btn.chosen {
+  background: var(--indigo-wash);
+  border-left: 3px solid var(--cinnabar);
+  padding-left: 11px;
+}
+.radical-row-btn .rad-glyph {
+  font-family: var(--font-zh);
+  font-size: 1.55rem;
+  width: 34px;
+  text-align: center;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.radical-row-btn.chosen .rad-glyph {
+  color: var(--cinnabar);
+}
+.radical-row-btn .rad-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.radical-row-btn .rad-meta b {
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+.radical-row-btn .rad-meta small {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.radical-row-btn .rad-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+/* Anatomy Desk (Right Panel) */
+.atlas-desk {
+  min-width: 0;
+}
+.atlas-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--paper-edge);
+  flex-wrap: wrap;
+}
+
+.radical-hero-box {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 22px;
+  align-items: center;
+  padding: 22px 24px;
+  border: 1px solid var(--paper-edge);
+  background: var(--paper-card);
+  box-shadow: var(--shadow-paper);
+  margin-bottom: 20px;
+}
+.pictogram-frame {
+  width: 96px;
+  height: 96px;
+  border: 1px solid var(--paper-edge);
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Interactive Stroke Anatomy Stage (河 -> 氵 + 可) */
+.anatomy-stage {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 26px;
+  align-items: center;
+  padding: 24px 26px;
+  border: 1px solid var(--paper-edge);
+  background: var(--paper-card);
+  box-shadow: var(--shadow-paper);
+  margin: 16px 0 20px;
+}
+.anatomy-svg-box {
+  width: 192px;
+  height: 192px;
+  border: 1px solid var(--paper-edge);
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.anatomy-svg-box::before,
+.anatomy-svg-box::after {
+  content: '';
+  position: absolute;
+  background: var(--paper-edge);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.anatomy-svg-box::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+.anatomy-svg-box::after { top: 50%; left: 0; right: 0; height: 1px; }
+.anatomy-svg-box svg {
+  position: relative;
+  z-index: 2;
+  width: 168px;
+  height: 168px;
+}
+.anatomy-svg-box path {
+  transition: opacity 220ms var(--ease-ink), fill 220ms var(--ease-ink);
+}
+
+.component-equation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 14px;
+}
+.comp-btn {
+  padding: 10px 16px;
+  border: 1.5px solid var(--paper-edge);
+  background: var(--paper);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 78px;
+  gap: 2px;
+}
+.comp-btn .zh { font-size: 1.75rem; line-height: 1.15; }
+.comp-btn small { font-family: var(--font-body); font-size: 0.78rem; color: var(--ink-soft); }
+.comp-btn.sel {
+  box-shadow: var(--shadow-paper);
+  transform: translateY(-2px);
+}
+.comp-btn.comp-0.sel { border-color: var(--indigo); background: var(--indigo-wash); }
+.comp-btn.comp-1.sel { border-color: var(--cinnabar); background: var(--cinnabar-wash); }
+
+.piece-inspector {
+  padding: 20px 22px;
+  border: 1px solid var(--paper-edge);
+  border-left: 3.5px solid var(--indigo);
+  background: var(--paper);
+  margin: 16px 0 22px;
+}
+.piece-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+
+/* Phonetic Family Comparator (清 情 请 晴 睛) */
+.kin-family-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  gap: 10px;
+  margin: 12px 0 22px;
+}
+.kin-card {
+  border: 1px solid var(--paper-edge);
+  background: var(--paper-card);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+}
+.kin-card .zh { font-size: 1.9rem; line-height: 1.15; }
+.kin-card:hover:not(:disabled) {
+  border-color: var(--cinnabar);
+  background: var(--paper);
+}
+
+.bword-row {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--paper-edge);
+}
+
+/* ==========================================================================
+   2. 90-DAY CULTURAL JOURNEY SCROLL (#lo-trinh)
+   ========================================================================== */
+.journey-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 24px;
+  align-items: center;
+  padding: 22px 26px;
+  border: 1px solid var(--paper-edge);
+  background: var(--paper-card);
+  box-shadow: var(--shadow-paper);
+  margin-bottom: 28px;
+}
+.chapter-block {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--paper-edge);
+}
+.chapter-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.chapter-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+}
+.day-stamp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+  gap: 10px;
+}
+.day-stamp {
+  position: relative;
+  border: 1px solid var(--paper-edge);
+  background: var(--paper);
+  padding: 10px 10px 9px;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+  min-height: 76px;
+}
+.day-stamp .ds-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+}
+.day-stamp .ds-title {
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.day-stamp.is-done {
+  border-color: var(--willow);
+  background: var(--willow-wash);
+}
+.day-stamp.is-current {
+  border: 1.5px solid var(--cinnabar);
+  background: var(--cinnabar-wash);
+  box-shadow: var(--shadow-paper);
+}
+.day-stamp.is-current .ds-num { color: var(--cinnabar); font-weight: 600; }
+
+/* ==========================================================================
+   3. REVIEW STUDIO (#on-tap)
+   ========================================================================== */
+.review-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.metric-ledger-box {
+  padding: 16px 18px;
+  border: 1px solid var(--paper-edge);
+  background: var(--paper-card);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.metric-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.review-launchers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.review-launch-btn {
+  padding: 16px 18px;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 6px;
+  background: var(--paper-card);
+  border: 1px solid var(--paper-edge);
+}
+.review-launch-btn strong { font-size: 1rem; }
+.review-launch-btn small { color: var(--ink-soft); }
+
+/* ==========================================================================
+   4. CURRICULUM TIMETABLE & LIBRARY (#giao-an, #tai-lieu)
+   ========================================================================== */
+.entry-ledger {
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 11px 6px;
+  border-bottom: 1px solid var(--paper-edge);
+}
+.entry-ledger:hover {
+  background-color: rgba(214, 203, 179, 0.2);
+}
+
+.library-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  margin-bottom: 28px;
+}
+.lib-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.lib-section {
+  padding-top: 14px;
+  border-top: 1px solid var(--ink);
+}
+.lib-section h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+
+/* Slide Viewer */
+.sheetbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.sheetbar select { flex: 1; min-width: 220px; }
+.transcript {
+  white-space: pre-wrap;
+  padding: 18px 20px;
+  border: 1px solid var(--paper-edge);
+  background: var(--paper-card);
+  font-family: var(--font-zh);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  margin-bottom: 12px;
+}
+iframe {
+  width: 100%;
+  height: 540px;
+  border: 1px solid var(--paper-edge);
+  background: var(--paper-card);
+  margin: 12px 0;
+}
+
+/* Profile Grid */
+.profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 28px;
+}
+
+@media (max-width: 960px) {
+  .atlas-grid { grid-template-columns: 1fr; }
+  .atlas-sidebar { position: static; max-height: 360px; }
+  .review-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .library-grid, .profile-grid, .journey-summary { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .page-shell { padding: 16px 14px 48px; }
+  .anatomy-stage { grid-template-columns: 1fr; justify-items: center; }
+  .radical-hero-box { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .entry-ledger { grid-template-columns: 82px minmax(0, 1fr); }
+}
+
+@media print {
+  .site-header, .site-footer, .paper-grain, .paper-fibers, .sheetbar, button { display: none !important; }
+  body { background: #fff; color: #000; }
+}

@@ -1,0 +1,653 @@
+/* ==========================================================================
+   BASE STYLES & SKETCHBOOK PRIMITIVES
+   Paper texture, editorial typography, InkFrame, Seal, BambooRuler, Postcard
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.62;
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+  transition: background-color 320ms var(--ease-ink), color 320ms var(--ease-ink);
+}
+
+/* Tactile dó-paper texture layers (non-blocking) */
+.paper-grain,
+.paper-fibers {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.paper-grain { opacity: 0.05; }
+.paper-fibers { opacity: 0.028; }
+.paper-grain svg,
+.paper-fibers svg { width: 100%; height: 100%; display: block; }
+.svg-defs-hidden {
+  position: fixed;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Accessible double indigo ink focus ring */
+*:focus-visible {
+  outline: 1.5px solid var(--indigo);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px var(--paper), 0 0 0 4px var(--indigo);
+  border-radius: var(--radius-sm);
+}
+
+::selection {
+  background-color: var(--lotus);
+  color: var(--ink);
+}
+
+/* Typography Hierarchy */
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+p {
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+
+small, .muted {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+a {
+  color: var(--indigo);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 180ms var(--ease-ink);
+}
+a:hover { color: var(--cinnabar); }
+
+/* Language-specific Typography */
+.zh {
+  font-family: var(--font-zh);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+.zh-clean {
+  font-family: var(--font-zh-sans);
+  font-weight: 500;
+}
+.pinyin {
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  color: var(--indigo);
+  font-feature-settings: "kern" 1, "mark" 1;
+}
+.mono-cap {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.hand-note {
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: var(--ink-soft);
+  display: inline-block;
+  transform: rotate(-2deg);
+}
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Watercolor Artwork Treatment */
+.watercolor-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+  transition: opacity 320ms var(--ease-ink), transform 500ms var(--ease-ink);
+}
+[data-theme='moonlit'] .watercolor-img {
+  opacity: 0.82;
+  mix-blend-mode: lighten;
+}
+.watercolor-mascot {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  user-select: none;
+  filter: drop-shadow(0 2px 0 rgba(42, 39, 36, 0.06));
+}
+[data-theme='moonlit'] .watercolor-mascot {
+  filter: brightness(0.95) contrast(1.04);
+}
+
+/* ==========================================================================
+   BUTTONS & INTERACTIVE CONTROLS (Crisp hairline paper & carved ink)
+   ========================================================================== */
+button, .btn {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  line-height: 1.3;
+  transition:
+    background-color 180ms var(--ease-ink),
+    border-color 180ms var(--ease-ink),
+    color 180ms var(--ease-ink),
+    transform 180ms var(--ease-ink),
+    box-shadow 180ms var(--ease-ink);
+}
+
+button:hover:not(:disabled),
+.btn:hover {
+  background-color: var(--paper-deep);
+  border-color: var(--ink-soft);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-paper);
+}
+
+button:active:not(:disabled),
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Primary Ink / Cinnabar / Indigo Action Variants */
+button.btn-primary,
+button.cta {
+  background-color: var(--cinnabar);
+  border-color: var(--cinnabar);
+  color: var(--seal-ink);
+  font-weight: 500;
+  padding: 10px 20px;
+}
+button.btn-primary:hover:not(:disabled),
+button.cta:hover:not(:disabled) {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+button.btn-indigo,
+button.blue {
+  background-color: var(--indigo);
+  border-color: var(--indigo);
+  color: var(--seal-ink);
+  font-weight: 500;
+}
+button.btn-indigo:hover:not(:disabled),
+button.blue:hover:not(:disabled) {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+button.soft {
+  background-color: var(--paper-deep);
+  border-color: var(--paper-edge);
+  color: var(--ink);
+}
+button.soft:hover:not(:disabled) {
+  border-color: var(--indigo);
+  color: var(--indigo);
+}
+
+button.picked {
+  background-color: var(--indigo-wash);
+  border-color: var(--indigo);
+  color: var(--indigo);
+  font-weight: 600;
+  box-shadow: var(--shadow-paper);
+}
+
+button.ghost-btn {
+  border-color: transparent;
+  padding: 6px 10px;
+}
+button.ghost-btn:hover:not(:disabled) {
+  border-color: var(--paper-edge);
+  box-shadow: none;
+  transform: none;
+}
+
+/* Audio Speaker Button */
+button.sound {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--paper-edge);
+  background: var(--paper);
+  color: var(--indigo);
+  flex-shrink: 0;
+}
+button.sound:hover:not(:disabled) {
+  border-color: var(--indigo);
+  background: var(--indigo-wash);
+  color: var(--indigo);
+}
+button.sound.speaking {
+  border-color: var(--cinnabar);
+  color: var(--cinnabar);
+  background: var(--cinnabar-wash);
+}
+
+/* Form Inputs & Textareas (Ruled sketchbook lines) */
+input[type="text"],
+input[type="search"],
+textarea,
+select {
+  font: inherit;
+  color: var(--ink);
+  background-color: var(--paper);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  transition: border-color 180ms var(--ease-ink), background-color 180ms var(--ease-ink);
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--indigo);
+  background-color: var(--paper-card);
+}
+textarea {
+  width: 100%;
+  resize: vertical;
+  line-height: 1.65;
+  background-image: repeating-linear-gradient(
+    transparent 0px,
+    transparent 26px,
+    var(--paper-edge) 26px,
+    var(--paper-edge) 27px
+  );
+  background-attachment: local;
+  padding-top: 4px;
+}
+select {
+  cursor: pointer;
+  padding-right: 28px;
+}
+
+/* ==========================================================================
+   DESIGN-WATERCOLOR-SCROLL SIGNATURE PRIMITIVES
+   ========================================================================== */
+
+/* 1. InkFrame — double hairline + 4 hồi văn corner ornaments */
+.ink-frame {
+  position: relative;
+  border: 1px solid var(--paper-edge);
+  background-color: var(--paper-card);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-paper);
+}
+.ink-frame::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--paper-edge);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.ink-frame > * { position: relative; z-index: 1; }
+.ink-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  color: var(--ink-soft);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.ink-corner.tl { top: 2px; left: 2px; }
+.ink-corner.tr { top: 2px; right: 2px; transform: scaleX(-1); }
+.ink-corner.bl { bottom: 2px; left: 2px; transform: scaleY(-1); }
+.ink-corner.br { bottom: 2px; right: 2px; transform: scale(-1); }
+
+/* 2. Carved Cinnabar Seal */
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-seal);
+  font-weight: 700;
+  line-height: 1;
+  padding: 4px 6px;
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: 1px;
+  border: 1.5px solid var(--cinnabar);
+  color: var(--seal-ink);
+  background-color: var(--cinnabar);
+  filter: url(#seal-chipped);
+  transform: rotate(-3deg);
+  user-select: none;
+  flex-shrink: 0;
+  transition: transform var(--dur-seal) var(--ease-ink);
+}
+.seal.seal-outline {
+  background-color: transparent;
+  color: var(--cinnabar);
+}
+.seal.seal-willow {
+  border-color: var(--willow);
+  background-color: var(--willow);
+}
+.seal.seal-indigo {
+  border-color: var(--indigo);
+  background-color: var(--indigo);
+}
+.seal.seal-sm {
+  font-size: 11px;
+  min-width: 22px;
+  min-height: 22px;
+  padding: 2px 4px;
+}
+.seal.seal-lg {
+  font-size: 20px;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 6px;
+}
+@keyframes sealStamp {
+  0% { transform: scale(1.22) rotate(-7deg); opacity: 0; }
+  100% { transform: scale(1) rotate(-3deg); opacity: 0.94; }
+}
+.seal-animate {
+  animation: sealStamp var(--dur-seal) var(--ease-ink) forwards;
+}
+
+/* 3. BambooRuler — antique graduated progress ruler (replaces SaaS bars) */
+.bamboo-ruler {
+  width: 100%;
+}
+.bamboo-ruler-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  gap: 8px;
+}
+.bamboo-ruler-track {
+  position: relative;
+  height: 16px;
+  border-top: 1px solid var(--ink-soft);
+  border-bottom: 1px solid var(--paper-edge);
+  background-color: var(--paper-deep);
+  overflow: hidden;
+}
+.bamboo-ruler-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background-color: var(--ochre-wash);
+  border-right: 2px solid var(--cinnabar);
+  transition: width 480ms var(--ease-ink);
+}
+.bamboo-ruler-ticks {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1px;
+  pointer-events: none;
+}
+.bamboo-ruler-ticks span {
+  width: 1px;
+  height: 5px;
+  background-color: var(--ink-soft);
+  opacity: 0.45;
+}
+.bamboo-ruler-ticks span:nth-child(5n+1) {
+  height: 9px;
+  opacity: 0.72;
+}
+
+/* 4. Hairline Tag / Bracket Note */
+.hair-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid var(--paper-edge);
+  color: var(--ink-soft);
+  background: var(--paper);
+}
+.hair-tag.is-indigo { border-color: var(--indigo); color: var(--indigo); background: var(--indigo-wash); }
+.hair-tag.is-cinnabar { border-color: var(--cinnabar); color: var(--cinnabar); background: var(--cinnabar-wash); }
+.hair-tag.is-willow { border-color: var(--willow); color: var(--willow); background: var(--willow-wash); }
+.hair-tag.is-ochre { border-color: var(--ochre); color: var(--ink); background: var(--ochre-wash); }
+
+/* Washi-taped handwritten note slip (distilled from reference images 1 & 5) */
+.memo-slip {
+  position: relative;
+  background: var(--paper-card);
+  border: 1px solid var(--paper-edge);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-paper);
+}
+.memo-slip::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 52px;
+  height: 13px;
+  background-color: var(--ochre);
+  opacity: 0.55;
+  border-left: 1px dashed var(--paper-edge);
+  border-right: 1px dashed var(--paper-edge);
+}
+
+/* 5. Details / Accordion (Ruled Sketchbook Fold) */
+details.fold,
+details {
+  border-top: 1px solid var(--paper-edge);
+  border-bottom: 1px solid var(--paper-edge);
+  margin: 14px 0;
+  background: transparent;
+}
+details > summary {
+  cursor: pointer;
+  padding: 12px 4px;
+  font-weight: 500;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: color 180ms var(--ease-ink);
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::after {
+  content: '+';
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--ink-soft);
+  transition: transform 200ms var(--ease-ink);
+}
+details[open] > summary::after {
+  content: '−';
+  color: var(--cinnabar);
+}
+details > summary:hover {
+  color: var(--indigo);
+}
+details > .tip,
+details > .fold-body {
+  padding: 4px 4px 18px;
+}
+
+/* Shared Flex / Row Utilities */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--paper-edge);
+  background: var(--paper);
+  text-decoration: none;
+  font-size: 0.9rem;
+  color: var(--ink);
+  border-radius: var(--radius);
+  transition: border-color 180ms, color 180ms, box-shadow 180ms;
+}
+.links a:hover {
+  border-color: var(--indigo);
+  color: var(--indigo);
+  box-shadow: var(--shadow-paper);
+}
+
+/* Feedback & Answer Callouts */
+.answer {
+  padding: 14px 18px;
+  border-left: 3px solid var(--willow);
+  background-color: var(--willow-wash);
+  margin: 12px 0;
+}
+.tip-box {
+  padding: 14px 18px;
+  border-left: 3px solid var(--ochre);
+  background-color: var(--ochre-wash);
+  margin: 12px 0;
+}
+.bad-box {
+  padding: 14px 18px;
+  border-left: 3px solid var(--cinnabar);
+  background-color: var(--cinnabar-wash);
+  margin: 12px 0;
+}
+
+/* Toast Notification (Pinned slip at bottom-right) */
+#toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 200;
+  max-width: 360px;
+  background-color: var(--ink);
+  color: var(--paper);
+  padding: 10px 16px;
+  border: 1px solid var(--paper-edge);
+  box-shadow: var(--shadow-paper-lg);
+  font-size: 0.9rem;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-ink), transform 220ms var(--ease-ink);
+}
+#toast:not(:empty) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hand-drawn icon sizing */
+.icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Stepped Pagoda Divider */
+.pagoda-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 28px 0 22px;
+  color: var(--ochre);
+}
+.pagoda-divider svg {
+  flex: 1;
+  height: 14px;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 100ms !important;
+    scroll-behavior: auto !important;
+  }
+}
